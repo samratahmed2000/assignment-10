@@ -1,5 +1,7 @@
+import Hero from "@/components/homepage/Hero";
+
 const Homepage = () => {
-  return <div></div>;
+  return <Hero />;
 };
 
 export default Homepage;

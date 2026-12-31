@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 import { MarkProps } from "@/types/auth";
-import Link from "next/link";
 
 /** Wavy line mark borrowed from the CaterPro cover artwork. */
 export function Squiggle({ className }: MarkProps) {

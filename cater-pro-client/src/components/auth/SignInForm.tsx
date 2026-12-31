@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,18 +9,17 @@ import { CircleCheckIcon } from "lucide-react";
 import {
   AuthForm,
   AuthSkeleton,
-  AuthStatusPanel,
   AuthSubmitButton,
   AuthTextField,
   GoogleAuthButton,
   PasswordField,
-  SignedInActions,
   type AuthFormAlertState,
 } from "@/components/auth/AuthForm";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { FieldGroup, FieldSeparator } from "@/components/ui/field";
 import { useToastManager } from "@/components/ui/toast";
 import { signIn, useSession } from "@/lib/auth-client";
+import { authPageHref, resolvePostSignInPath } from "@/lib/auth-redirect";
 import { signInSchema, type SignInValues } from "@/lib/validators/auth";
 import { AuthErrorShape } from "@/types/auth";
 
@@ -62,11 +62,15 @@ function mapSignInError(error: AuthErrorShape): AuthFormAlertState {
 }
 
 export function SignInForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const toastManager = useToastManager();
   const { data: session, isPending: sessionPending } = useSession();
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [formAlert, setFormAlert] = useState<AuthFormAlertState | null>(null);
-  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+  const registered = searchParams.get("registered") === "1";
+  const nextParam = searchParams.get("next");
 
   const {
     register,
@@ -83,6 +87,13 @@ export function SignInForm() {
   });
 
   const pending = isSubmitting || isGoogleLoading;
+
+  // A signed-in visitor (including one returning from Google OAuth) goes
+  // straight to the requested page, or home when no safe `next` is supplied.
+  useEffect(() => {
+    if (!session?.user) return;
+    router.replace(resolvePostSignInPath(searchParams.get("next")));
+  }, [router, searchParams, session]);
 
   const onSubmit = async (values: SignInValues) => {
     setFormAlert(null);
@@ -122,41 +133,18 @@ export function SignInForm() {
     }
 
     const signedInAs = result.data?.user?.email ?? email;
-    setSignedInEmail(signedInAs);
+    const destination = resolvePostSignInPath(searchParams.get("next"));
+    setIsRedirecting(true);
     reset();
     toastManager.add({
       title: "Signed in",
       description: `Welcome back. You are signed in as ${signedInAs}.`,
       type: "success",
     });
+    router.replace(destination);
   };
 
-  if (signedInEmail) {
-    return (
-      <AuthStatusPanel
-        icon={
-          <span
-            aria-hidden="true"
-            className="flex size-12 items-center justify-center rounded-full bg-curry-soft text-curry-ink"
-          >
-            <CircleCheckIcon className="size-6" />
-          </span>
-        }
-        title="Welcome back"
-        description="You're signed in to CaterPro. Continue to the site, or sign out to switch accounts."
-      >
-        <Alert variant="success">
-          <CircleCheckIcon aria-hidden="true" />
-          <AlertTitle>Signed in</AlertTitle>
-          <AlertDescription>Signed in as {signedInEmail}.</AlertDescription>
-        </Alert>
-
-        <SignedInActions onSignedOut={() => setSignedInEmail(null)} />
-      </AuthStatusPanel>
-    );
-  }
-
-  if (sessionPending) {
+  if (sessionPending || isRedirecting || session?.user) {
     return (
       <div className="animate-pulse motion-reduce:animate-none">
         <AuthSkeleton />
@@ -164,30 +152,21 @@ export function SignInForm() {
     );
   }
 
-  if (session?.user) {
-    return (
-      <AuthStatusPanel
-        title="You're already signed in"
-        description={
-          <>
-            You are signed in as{" "}
-            <span className="font-semibold text-foreground">
-              {session.user.email}
-            </span>
-            . Continue to the site, or sign out to sign in with a different
-            account.
-          </>
-        }
-      >
-        <SignedInActions />
-      </AuthStatusPanel>
-    );
-  }
-
   return (
     <AuthForm
       title="Welcome back"
       description="Sign in to follow your bookings, payments and event progress in one place."
+      notice={
+        registered ? (
+          <Alert variant="success">
+            <CircleCheckIcon aria-hidden="true" />
+            <AlertTitle>Account created</AlertTitle>
+            <AlertDescription>
+              Sign in with your new email and password to continue.
+            </AlertDescription>
+          </Alert>
+        ) : null
+      }
       alert={formAlert}
       onRetry={() => {
         setFormAlert(null);
@@ -201,6 +180,7 @@ export function SignInForm() {
 
           <GoogleAuthButton
             mode="sign-in"
+            callbackURL={authPageHref("/signin", { next: nextParam })}
             disabled={pending}
             onAlert={setFormAlert}
             onPendingChange={setIsGoogleLoading}
@@ -209,7 +189,7 @@ export function SignInForm() {
           <p className="text-center text-sm leading-6 text-muted-foreground">
             New to CaterPro?{" "}
             <Link
-              href="/signup"
+              href={authPageHref("/signup", { next: nextParam })}
               className="rounded-sm font-semibold text-peacock underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
             >
               Create an account

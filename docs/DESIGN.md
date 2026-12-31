@@ -353,9 +353,11 @@ the status tokens above in the fixed booking-lifecycle order. Charting library r
 
 ### Named Rules
 
-**The Peacock Field Rule.** Deep Peacock owns large public brand fields (hero programme panel, partner
-CTA, footer) and primary actions. Long body copy never sits directly on Peacock; it always sits on
-Programme Paper or Service White with Ink or Muted Foreground text.
+**The Peacock Field Rule.** Deep Peacock owns large public brand fields (partner CTA, footer) and
+primary actions. The Home hero programme panel sits on **Programme Paper** (`bg-background`, the same
+surface as the auth pages) beside the photograph, per project-owner direction recorded 31 December
+2026, so the hero no longer carries a Deep Peacock field. Long body copy never sits directly on
+Peacock; it always sits on Programme Paper or Service White with Ink or Muted Foreground text.
 
 **The Marigold Signal Rule.** Marigold marks the thing to notice — the wordmark dot, the active
 underline, one step marker, the Programme Rule cap, a focus ring on dark, or a highlighted metric.
@@ -474,13 +476,14 @@ table strategy), not fluid clamp typography.
   are mandatory in every grid (`NFR-008`, `NFR-009`).
 - **Touch targets:** interactive controls at least `44px` high on touch; table row action targets
   `44px`; icon-only buttons `44×44px` hit area.
-- **Home first viewport:** an asymmetric editorial cover — on desktop a `5`-column Deep Peacock
+- **Home first viewport:** an asymmetric editorial cover — on desktop a `5`-column Programme Paper
   programme panel (leading `overline` step, display H1, short description, primary "Explore Catering
   Services" CTA and secondary "Become a Catering Partner" action, plus a marigold "Pay after
   completion" seal) beside a `7`-column full-height real catering/event photograph; on mobile the
   photograph sits above the programme panel so the H1 and primary CTA are visible within the first
   scroll. The composition is a programme cover with working navigation and actions, not a static
-  poster.
+  poster. The panel surface is Programme Paper (`bg-background`), matching the auth pages, rather
+  than Deep Peacock (project-owner direction, 31 December 2026).
 - **No page-level horizontal scroll** at any width; dense admin tables manage overflow inside their
   own container.
 
@@ -558,9 +561,11 @@ once; repeating them on every row turns a signature into noise.
 
 ## Components
 
-**No component is implemented yet.** The specifications below are the approved token-bound contracts
-for the first build; shadcn/ui primitives are configured to these tokens in `components/ui/` and never
-forked with one-off styling.
+**Implementation status.** The specifications below are the approved token-bound contracts.
+Shared shadcn/ui primitives are configured to these tokens in `components/ui/` and never forked
+with one-off styling; implemented feature components are recorded in
+[`docs/UI_UX_GUIDELINES.md`](UI_UX_GUIDELINES.md), and acceptance criteria remain **Not verified**
+unless recorded evidence says otherwise.
 
 ### Buttons
 

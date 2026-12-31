@@ -10,7 +10,8 @@ requirements), `docs/REQUIREMENTS.md` (`FR-030`–`FR-064`, `FR-084`–`FR-163`,
 **Status:** design guidance. The approved visual direction and token values are defined in
 [`docs/DESIGN.md`](DESIGN.md) (**UI_UX_GUIDELINES.md D1**, resolved 2026-12-17). This document defines
 the implementation rules; where a concrete value is stated below it is the approved value from
-`docs/DESIGN.md`. No UI or application code is implemented yet.
+`docs/DESIGN.md`. Implementation has started — see the dated implementation-status notes for the
+public shell, auth pages and Home hero; all acceptance criteria remain **Not verified**.
 
 ---
 
@@ -404,6 +405,23 @@ Sections in order, matching `FR-046`–`FR-064`:
 Home animations use Motion (`FR-062`), smooth scrolling and hover interactions (`FR-063`), and must
 remain subtle and consistent (`FR-064`, `NFR-011`) — see §17.
 
+**Implementation status (31 December 2026):** the **Home Hero** is implemented in
+`components/homepage/Hero.tsx` and rendered at `/` by `app/(site)/page.tsx`. At `lg`+ it follows the
+`DESIGN.md` asymmetric cover: a 5/12 Programme Paper programme panel (`bg-background`, matching the
+auth pages; the Deep Peacock field was removed at project-owner request on 31 December 2026) with a
+numbered `01` step, Ink display H1 "Catering for events, in perfect order.", short description,
+"Explore Catering Services" primary CTA → `/packages`, "Become a Catering Partner" secondary CTA →
+`/signup`, and a marigold "Pay after completion" seal, beside a 7/12 locally stored celebration
+photograph that runs to the viewport's right edge; below `lg` the 16:9 photo sits above the panel so
+the H1 and primary CTA remain in the first viewport. CTAs use the shadcn `Button` variants (default
+primary, outline secondary) with the standard focus ring; the photo is Pexels photo 16884249 by
+Jonathan Borba (Pexels License). `/signup` is the working secondary-CTA destination; manager accounts
+remain Admin-approved only (**Pending #5**).
+The remaining Home sections (featured packages, how it works, categories, why CaterPro,
+testimonials, partner CTA, items 2–7 above) are not built yet, and Motion entrance choreography is
+not implemented. Manual browser verification only; `AC-PUB-06` and all acceptance criteria remain
+**Not verified**.
+
 ### 10.2 All Catering Packages — `/packages`
 
 - **Header:** page title, total number of available packages (`FR-080`) — count comes from the API
@@ -467,9 +485,10 @@ remain subtle and consistent (`FR-064`, `NFR-011`) — see §17.
 - Register: name, email, password, optional profile fields per the registration decisions
   (`AUTHENTICATION` §4, §14), Google sign-up button, link to Login.
 - Sign-in and sign-up share one layout (`AuthPageShell`: poster panel plus the auth card with
-  Programme Rule and wordmark) and one set of reusable form primitives (`AuthForm` shell,
-  `AuthTextField`, `PasswordField`, `AuthSubmitButton`, `GoogleAuthButton`, `AuthSkeleton`,
-  `AuthStatusPanel`, `SignedInActions` in `components/auth/`). Login uses email + password with a
+  Programme Rule and wordmark, and an explicit "Back to home" link to `/` directly above the card)
+  and one set of reusable form primitives (`AuthForm` shell with heading, optional notice slot and
+  alert/Retry, `AuthTextField`, `PasswordField`, `AuthSubmitButton`, `GoogleAuthButton`,
+  `AuthSkeleton` in `components/auth/`). Login uses email + password with a
   non-specific "Invalid email or password" error (`AUTHENTICATION` §5); no password-reset flow is
   built. Register adds name, password confirmation, optional profile fields and the Customer-role
   notice.
@@ -478,15 +497,14 @@ remain subtle and consistent (`FR-064`, `NFR-011`) — see §17.
   cream pill call-to-action to the form, squiggle/sparkle marks, curved Deep Peacock field with
   line-art cloche and round seal) instead of embedding the cover bitmap. On mobile the poster
   condenses into a compact masthead above the card. The form exposes optional phone and address
-  fields (`user.phone`, `user.address`) on sign-up and shows a durable success/status panel after
-  registration or sign-in until role dashboards exist. Google and email actions share the same
+  fields (`user.phone`, `user.address`) on sign-up. Email sign-up ends the auto-created session and
+  redirects to `/signin?registered=1` with an "Account created" notice; sign-in then redirects to a
+  safe `next` path or `/` (role dashboards not built yet). Google and email actions share the same
   feedback surfaces: inline alert + field messages + toast. When Google credentials are not
   configured, the Google action reports that Google sign-up/sign-in is unavailable and points to
   email/password; it never fakes a redirect or account creation.
-- Both pages show loading during authentication (`NFR-029`) and redirect already-signed-in users to
-  their role dashboard. Until the dashboards exist, a successful action or an already-signed-in
-  visitor sees a clear signed-in state with a link home and sign-out action rather than a dead-end
-  redirect.
+- Both pages show loading during authentication (`NFR-029`); a signed-in visitor opening either auth
+  page is redirected to the safe `next` path or `/` (interim default until role dashboards exist).
 - Password visibility toggle (in the shared `PasswordField`) is keyboard accessible; caps-lock hint
   optional.
 
@@ -699,7 +717,7 @@ and desktop (≥1280 px) — `NFR-015`, `NFR-018`.
 | Area | Mobile | Tablet | Desktop |
 |---|---|---|---|
 | Public navbar | Hamburger → `Sheet` menu | Same, or compact inline links | Full inline links + auth actions |
-| Home hero | Stacked: text/CTAs then image; comfortable type scale | Balanced split | Full split/mosaic hero |
+| Home hero | Stacked: 16:9 photo above programme panel, then H1/CTAs; display-mobile scale | Stacked: photo above panel; CTAs inline | Full split: 5/12 programme panel + 7/12 photo to the viewport edge |
 | Package grid | 1 column | 2 columns | 3 columns |
 | Filter bar | Stacked fields; collapsible "Filters" optional | 2-column wrap | Single row/wrap clearly grouped |
 | Package details | Single column; menu items list; CTA in a bottom bar or visible section | 2-column start for meta/menu if useful | Two-column: content + sticky summary/CTA card |

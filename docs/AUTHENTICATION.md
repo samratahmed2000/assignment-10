@@ -155,10 +155,11 @@ client origin. The JWT plugin must be enabled so the client can obtain API token
 | `role`, `isActive`, `business` | **not accepted from the visitor**; role defaults to `customer` | `FR-002`, `FR-004` |
 
 **Current auth implementation note.** Sign-in and sign-up share the reusable auth composition:
-`AuthPageShell` (poster panel plus the Service White card with Programme Rule and wordmark),
+`AuthPageShell` (poster panel plus the Service White card with Programme Rule and wordmark, and a
+visible "Back to home" link to `/` above the card on both auth pages),
 `AuthPoster`, and the shared client form primitives in `components/auth/AuthForm.tsx` (form shell
-with heading/alert/Retry, labelled text and password fields with accessible visibility toggle,
-cream pill submit button, Google action, session skeleton, status panel and signed-in actions).
+with heading, optional notice slot, alert/Retry, labelled text and password fields with accessible
+visibility toggle, cream pill submit button, Google action and session skeleton).
 The `/signup` page exposes name, email, password with confirmation, and optional profile contact
 fields `phone` and `address` (existing `user` schema fields); its Zod schema is `signUpSchema`.
 The `/signin` page exposes email and password only, validated by `signInSchema` (valid email and
@@ -178,13 +179,19 @@ missing variable, when `MONGODB_URI`, `BETTER_AUTH_URL` or `BETTER_AUTH_SECRET` 
 browser client posts to the same-origin BetterAuth handler and holds no secret. The exact
 password/complexity rule and the optional profile-field set remain recorded under **SG-3** and the
 open item in §14; changing them requires updating `lib/validators/auth.ts`, `lib/auth.ts` and this
-document together. Until the role dashboards exist, a successful registration or sign-in shows a
-durable status panel with a link home and sign-out action instead of navigating to a non-existent
-dashboard; because BetterAuth's client redirects whenever `callbackURL` is present, the email
-sign-in call omits it so the visitor stays on the page to see that panel, while Google OAuth returns
-to `/signin` or `/signup` for the same reason. Restore role-dashboard callbacks when the dashboards
-exist. An already-signed-in visitor on either page sees the same clear signed-in state after the
-session skeleton resolves.
+document together. **Post-auth flow (31 December 2026):** after a successful email registration the
+client signs out the session BetterAuth created during sign-up and sends the visitor to
+`/signin?registered=1` (+ a safe `next` if one was supplied), where the sign-in form shows a durable
+"Account created" notice asking them to sign in. A successful sign-in redirects to the validated
+`next` path, or to `/` when none is supplied; the role dashboards (`/dashboard/customer`,
+`/dashboard/manager`, `/dashboard/admin`) do not exist yet, so `/` is the interim default until they
+do. `next` is validated by `lib/auth-redirect.ts`: only same-origin absolute paths are accepted;
+external URLs, protocol-relative paths, backslashes, control characters and the auth routes
+themselves (`/signin`, `/signup`) fall back to `/`. Email sign-in omits `callbackURL` so BetterAuth's
+client redirect plugin does not navigate on its own; Google sign-up/sign-in returns to `/signup` or
+`/signin` with the safe `next` preserved, and the signed-in redirect then sends the visitor on. An
+already-signed-in visitor opening either auth page is redirected the same way once the session
+resolves. The earlier interim status panel and `SignedInActions` were removed.
 
 **Public navbar implementation note.** `components/layout/Navbar.tsx` is a client component rendered
 by `app/(site)/layout.tsx` and follows the public-navbar rules in `DESIGN.md` and

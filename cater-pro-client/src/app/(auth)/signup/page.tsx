@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-
+import { AuthSkeleton } from "@/components/auth/AuthForm";
 import { AuthPageShell } from "@/components/auth/AuthPageShell";
 import { SignUpForm } from "@/components/auth/SignUpForm";
 
@@ -12,7 +13,15 @@ export const metadata: Metadata = {
 export default function SignUpPage() {
   return (
     <AuthPageShell>
-      <SignUpForm />
+      <Suspense
+        fallback={
+          <div className="animate-pulse motion-reduce:animate-none">
+            <AuthSkeleton />
+          </div>
+        }
+      >
+        <SignUpForm />
+      </Suspense>
     </AuthPageShell>
   );
 }

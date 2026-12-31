@@ -1,16 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import {
-  ArrowRightIcon,
-  CircleAlertIcon,
-  EyeIcon,
-  EyeOffIcon,
-} from "lucide-react";
+import { CircleAlertIcon, EyeIcon, EyeOffIcon } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldDescription,
@@ -20,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { useToastManager } from "@/components/ui/toast";
-import { signIn, signOut } from "@/lib/auth-client";
+import { signIn } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 export type AuthFormAlertState = {
@@ -32,6 +26,8 @@ export type AuthFormAlertState = {
 type AuthFormProps = {
   title: string;
   description: React.ReactNode;
+  /** Durable positive notice rendered above the form (for example after sign-up). */
+  notice?: React.ReactNode;
   alert: AuthFormAlertState | null;
   onRetry?: () => void;
   retryDisabled?: boolean;
@@ -47,6 +43,7 @@ type AuthFormProps = {
 export function AuthForm({
   title,
   description,
+  notice,
   alert,
   onRetry,
   retryDisabled,
@@ -62,6 +59,8 @@ export function AuthForm({
         </h1>
         <p className="text-sm leading-6 text-muted-foreground">{description}</p>
       </div>
+
+      {notice}
 
       {alert && (
         <Alert variant="destructive">
@@ -225,6 +224,8 @@ export function AuthSubmitButton({
 
 type GoogleAuthButtonProps = {
   mode: "sign-up" | "sign-in";
+  /** Where BetterAuth returns the visitor after Google OAuth. */
+  callbackURL?: string;
   disabled?: boolean;
   onAlert: (alert: AuthFormAlertState | null) => void;
   onPendingChange?: (pending: boolean) => void;
@@ -233,6 +234,7 @@ type GoogleAuthButtonProps = {
 /** Google social action with unavailable/error feedback and redirect loading state. */
 export function GoogleAuthButton({
   mode,
+  callbackURL,
   disabled,
   onAlert,
   onPendingChange,
@@ -263,9 +265,9 @@ export function GoogleAuthButton({
     try {
       const result = await signIn.social({
         provider: "google",
-        // Return to the auth page so the signed-in state and sign-out action
-        // stay visible until role dashboards exist.
-        callbackURL: mode === "sign-up" ? "/signup" : "/signin",
+        // Return to the auth page; the form there forwards the signed-in
+        // visitor to the safe `next` path (or `/` when none is supplied).
+        callbackURL: callbackURL ?? (mode === "sign-up" ? "/signup" : "/signin"),
       });
       if (result.error) {
         const unavailable =
@@ -353,97 +355,6 @@ export function AuthSkeleton() {
         ))}
       </div>
       <div className="h-12 w-full rounded-md bg-muted" aria-hidden="true" />
-    </div>
-  );
-}
-
-type AuthStatusPanelProps = {
-  icon?: React.ReactNode;
-  title: string;
-  description: React.ReactNode;
-  children?: React.ReactNode;
-};
-
-/** Heading + supporting copy shell for post-auth and already-signed-in states. */
-export function AuthStatusPanel({
-  icon,
-  title,
-  description,
-  children,
-}: AuthStatusPanelProps) {
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        {icon}
-        <h1 className="font-heading text-[1.875rem] leading-[1.2] font-semibold tracking-[-0.02em] text-foreground md:text-[2.25rem] md:leading-[1.14] md:tracking-[-0.025em]">
-          {title}
-        </h1>
-        <p className="text-sm leading-6 text-muted-foreground">{description}</p>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-/** Go-home link plus sign-out action for signed-in states on auth pages. */
-export function SignedInActions({
-  onSignedOut,
-}: {
-  onSignedOut?: () => void;
-}) {
-  const toastManager = useToastManager();
-  const [isSigningOut, setIsSigningOut] = useState(false);
-
-  const handleSignOut = async () => {
-    setIsSigningOut(true);
-    try {
-      const { error } = await signOut();
-      if (error) {
-        toastManager.add({
-          title: "Couldn't sign out",
-          description: "Please try again.",
-          type: "error",
-        });
-      } else {
-        toastManager.add({
-          title: "Signed out",
-          description: "You can now use a different account.",
-          type: "success",
-        });
-        onSignedOut?.();
-      }
-    } catch {
-      toastManager.add({
-        title: "Couldn't sign out",
-        description: "Check your connection and try again.",
-        type: "error",
-      });
-    } finally {
-      setIsSigningOut(false);
-    }
-  };
-
-  return (
-    <div className="flex flex-col gap-3">
-      <Link
-        href="/"
-        className={cn(buttonVariants({ size: "lg" }), "w-full rounded-full")}
-      >
-        Go to home
-        <ArrowRightIcon aria-hidden="true" />
-      </Link>
-      <Button
-        type="button"
-        variant="secondary"
-        size="lg"
-        className="w-full rounded-full"
-        onClick={handleSignOut}
-        disabled={isSigningOut}
-        aria-busy={isSigningOut}
-      >
-        {isSigningOut && <Spinner aria-hidden="true" />}
-        <span>Sign out</span>
-      </Button>
     </div>
   );
 }

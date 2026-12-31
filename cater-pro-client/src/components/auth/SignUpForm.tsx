@@ -1,25 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleCheckIcon } from "lucide-react";
 import {
   AuthForm,
   AuthSkeleton,
-  AuthStatusPanel,
   AuthSubmitButton,
   AuthTextField,
   GoogleAuthButton,
   PasswordField,
-  SignedInActions,
   type AuthFormAlertState,
 } from "@/components/auth/AuthForm";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { FieldGroup, FieldSeparator, FieldSet } from "@/components/ui/field";
 import { useToastManager } from "@/components/ui/toast";
-import { signUp, useSession } from "@/lib/auth-client";
+import { signOut, signUp, useSession } from "@/lib/auth-client";
+import { authPageHref, resolvePostSignInPath } from "@/lib/auth-redirect";
 import { signUpSchema, type SignUpValues } from "@/lib/validators/auth";
 import { AuthErrorShape, FieldName } from "@/types/auth";
 
@@ -142,11 +140,17 @@ function mapSignUpError(
 }
 
 export function SignUpForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const toastManager = useToastManager();
   const { data: session, isPending: sessionPending } = useSession();
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [formAlert, setFormAlert] = useState<AuthFormAlertState | null>(null);
-  const [signedUpEmail, setSignedUpEmail] = useState<string | null>(null);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+  // True while an email sign-up hands off to the sign-in page, so the session
+  // BetterAuth creates on sign-up cannot redirect the visitor elsewhere.
+  const [isHandingOff, setIsHandingOff] = useState(false);
+  const nextParam = searchParams.get("next");
 
   const {
     register,
@@ -169,11 +173,19 @@ export function SignUpForm() {
 
   const pending = isSubmitting || isGoogleLoading;
 
+  // A signed-in visitor (for example returning from Google sign-up) goes
+  // straight to the requested page, or home when no safe `next` is supplied.
+  useEffect(() => {
+    if (!session?.user || isHandingOff) return;
+    router.replace(resolvePostSignInPath(searchParams.get("next")));
+  }, [isHandingOff, router, searchParams, session]);
+
   const onSubmit = async (values: SignUpValues) => {
     setFormAlert(null);
     const phone = values.phone?.trim();
     const address = values.address?.trim();
 
+    setIsHandingOff(true);
     let result: Awaited<ReturnType<typeof signUp.email>>;
     try {
       result = await signUp.email({
@@ -182,9 +194,9 @@ export function SignUpForm() {
         password: values.password,
         ...(phone ? { phone } : {}),
         ...(address ? { address } : {}),
-        callbackURL: "/",
       });
     } catch {
+      setIsHandingOff(false);
       const alert: AuthFormAlertState = {
         title: "We couldn't create your account",
         message:
@@ -201,6 +213,7 @@ export function SignUpForm() {
     }
 
     if (result.error) {
+      setIsHandingOff(false);
       const mapped = mapSignUpError(result.error);
       setFormAlert({
         title: mapped.title,
@@ -225,69 +238,32 @@ export function SignUpForm() {
       return;
     }
 
-    const createdEmail =
-      result.data?.user?.email ?? values.email.trim().toLowerCase();
-    setSignedUpEmail(createdEmail);
+    const firstName = values.name.trim().split(/\s+/)[0];
+    const next = searchParams.get("next");
+    setIsRedirecting(true);
     reset();
+
+    // BetterAuth starts a session on sign-up. End it so the visitor signs in
+    // explicitly on the sign-in page before continuing to their destination.
+    try {
+      await signOut();
+    } catch {
+      // The account already exists; continue to the sign-in page.
+    }
+
     toastManager.add({
       title: "Account created",
-      description: `Welcome to CaterPro, ${values.name.trim().split(/\s+/)[0]}. Your Customer account is ready.`,
+      description: `Welcome to CaterPro, ${firstName}. Sign in to continue.`,
       type: "success",
     });
+    router.replace(authPageHref("/signin", { registered: true, next }));
   };
 
-  if (signedUpEmail) {
-    return (
-      <AuthStatusPanel
-        icon={
-          <span
-            aria-hidden="true"
-            className="flex size-12 items-center justify-center rounded-full bg-curry-soft text-curry-ink"
-          >
-            <CircleCheckIcon className="size-6" />
-          </span>
-        }
-        title="Welcome to CaterPro"
-        description="Your Customer account is ready and you are signed in. You can start planning your next event right away."
-      >
-        <Alert variant="success">
-          <CircleCheckIcon aria-hidden="true" />
-          <AlertTitle>Account created</AlertTitle>
-          <AlertDescription>
-            Signed in as {signedUpEmail} with the Customer role. Catering
-            manager access is granted separately by a CaterPro admin.
-          </AlertDescription>
-        </Alert>
-
-        <SignedInActions onSignedOut={() => setSignedUpEmail(null)} />
-      </AuthStatusPanel>
-    );
-  }
-
-  if (sessionPending) {
+  if (sessionPending || isRedirecting || session?.user) {
     return (
       <div className="animate-pulse motion-reduce:animate-none">
         <AuthSkeleton />
       </div>
-    );
-  }
-
-  if (session?.user) {
-    return (
-      <AuthStatusPanel
-        title="You're already signed in"
-        description={
-          <>
-            You are signed in as{" "}
-            <span className="font-semibold text-foreground">
-              {session.user.email}
-            </span>
-            . Continue to the site, or sign out to create a different account.
-          </>
-        }
-      >
-        <SignedInActions />
-      </AuthStatusPanel>
     );
   }
 
@@ -308,6 +284,7 @@ export function SignUpForm() {
 
           <GoogleAuthButton
             mode="sign-up"
+            callbackURL={authPageHref("/signup", { next: nextParam })}
             disabled={pending}
             onAlert={setFormAlert}
             onPendingChange={setIsGoogleLoading}
@@ -316,7 +293,7 @@ export function SignUpForm() {
           <p className="text-center text-sm leading-6 text-muted-foreground">
             Already have an account?{" "}
             <Link
-              href="/signin"
+              href={authPageHref("/signin", { next: nextParam })}
               className="rounded-sm font-semibold text-peacock underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
             >
               Sign in
@@ -379,7 +356,7 @@ export function SignUpForm() {
           placeholder="Create a password"
           required
           error={errors.password?.message}
-          description="8–128 characters, including an uppercase letter, a lowercase letter and a number."
+          description="min 8 characters, an uppercase, a lowercase and a number."
           showLabel="Show password"
           hideLabel="Hide password"
           disabled={pending}
