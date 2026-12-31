@@ -377,11 +377,18 @@ Full matrix: `ENVIRONMENT_VARIABLES.md` §10.2.
    configuration stops the affected service instead of starting half-configured (`ERR-16`;
    `SECURITY_GUIDELINES.md` §10.1 rule 5). Missing or invalid AI provider configuration fails at
    startup or produces `502 "AI service is temporarily unavailable"` (`AI_INTEGRATION.md` §9.2).
-3. `db.js` opens one Mongoose connection using `MONGODB_URI`; the connection string is never logged.
-   The HTTP server starts after the database connection (`SYSTEM_ARCHITECTURE.md` §13); the API must
-   never serve business requests without a working database.
-4. The HTTP server listens on `PORT`. Startup and request logs contain no secrets, tokens, cookies,
-   raw payloads or full environment objects (`SEC-30`; `SECURITY_GUIDELINES.md` §17).
+3. `db.js` opens one Mongoose connection using `MONGODB_URI` (cached across concurrent requests and,
+   on a serverless host, across warm invocations of the same function instance; reset on failure so
+   a later request can retry); the connection string is never logged. For a process host
+   (`src/server.js`), the HTTP server starts after the database connection
+   (`SYSTEM_ARCHITECTURE.md` §13). On a serverless host that imports the exported `src/app.js`
+   directly (§4.5), the `ensureDatabase` middleware opens or reuses that connection before `/api/v1`
+   routes run; the API must never serve business requests without a working database (a failed
+   connection reaches `errorHandler` and returns the generic `500` envelope).
+4. The HTTP server listens on `PORT` (not required on Vercel Functions, which invoke the exported
+   app without a listening socket and set `VERCEL=1`). Startup and request logs contain no secrets,
+   tokens, cookies, raw payloads or full environment objects (`SEC-30`; `SECURITY_GUIDELINES.md`
+   §17).
 5. First requests verify the pipeline (`SECURITY_GUIDELINES.md` §7.1): `express.json()` with the
    configured limit → single-origin CORS → request logging (redacted) → route middleware
    (`verifyToken` → `requireRole` → `validate`) → controller/service → `notFound` (JSON 404 for
@@ -411,6 +418,7 @@ is host behaviour; the requirement is that the API never serves business traffic
 | Option category | How it would run Express | What to configure (generic) | Status / caveats |
 |---|---|---|---|
 | Node.js application platform (managed app host / PaaS) | Builds from the repository subdirectory and runs the start script; supplies HTTPS ingress and often `PORT` | Root directory `server/`; install/build/start from the verified `server/package.json` (§10); environment variables (§6); always-on/instance settings | Candidate — not selected. Confirm the platform does not sleep idle instances or cap request duration in a way that breaks gateway callbacks |
+| Serverless function host (Vercel Functions, Express preset) | Imports the default-exported Express app from `src/app.js` as one function; the platform terminates TLS and scales instances on demand | Root Directory `cater-pro-server/` in the current repository (the `server/` target directory); Express preset auto-detected from `src/app.js`; environment variables (§6); `NODE_ENV=production`; `PORT` not required (`VERCEL=1`); no `vercel.json` rewrites needed | Candidate — serverless code path implemented, but no live deployment or verification yet; **DG-1** still open |
 | Container host / orchestrator | Builds an image running the Node process; exposes an HTTPS service | Same environment variables; container port from `PORT`; TLS ingress and proxy trust (**SG-5**); replica count | Candidate — not selected. With more than one replica, in-memory AI limiter state is not shared — record the mechanism (**A3/AI-1**) before scaling |
 | Self-managed VPS/server behind a reverse proxy | Runs the process under a process manager; the reverse proxy terminates TLS | Process supervision, certificates, proxy headers/trust (**SG-5**), firewall, OS updates | Candidate — not selected; more operational work and no managed TLS or backups |
 
@@ -421,6 +429,33 @@ is host behaviour; the requirement is that the API never serves business traffic
   requirement (no sleeping, cold-start or timeout failures on `POST /api/v1/payments/callback`),
   outbound network access and the limiter-state decision (**A3/AI-1**). The choice is
   **Pending DG-1**.
+
+**Serverless code support (implemented in `cater-pro-server/`, not deployed or verified):**
+
+- `src/app.js` keeps its default Express export, which the Vercel Express preset detects and runs as
+  a single function; `src/server.js` remains the process-host entry (`npm start`), and both paths
+  share the same app and middleware pipeline.
+- `src/middleware/ensureDatabase.js` is mounted on `/api/v1` before the router. It awaits the cached
+  `connectDB()` in `src/config/db.js` for every API request, because a serverless invocation does
+  not run `server.js` startup. Concurrent cold starts share one connection attempt; a failed
+  connection goes through the global `errorHandler` (generic `500` envelope, no driver details) and
+  the next request retries. Non-API paths (including `notFound`) do not open a connection.
+- `src/config/env.js` treats `PORT` as optional only when `VERCEL=1`, which Vercel Functions inject
+  at runtime (the config uses a numeric `3000` fallback that the serverless path never listens on).
+  `PORT` remains required for `src/server.js` and process hosts, and the other required variables
+  (`NODE_ENV`, `CLIENT_ORIGIN`, `BETTER_AUTH_URL`, `MONGODB_URI`) are still validated everywhere.
+- Vercel project settings: Root Directory `cater-pro-server/`, Framework Preset Express
+  (auto-detected from `src/app.js`), Node.js runtime matching `engines` in
+  `cater-pro-server/package.json` (choose it explicitly if the default differs). Runtime environment
+  variables: `NODE_ENV=production`, `CLIENT_ORIGIN`, `BETTER_AUTH_URL`, `MONGODB_URI`; `PORT` is not
+  required; never add `BETTER_AUTH_SECRET` or Google secrets to this project. MongoDB Atlas network
+  access must allow the function egress (Pending **SG-8**).
+- No `vercel.json` rewrites are used: the earlier untracked `/(.*) → /api` rewrite had no matching
+  `/api` function in this repository and was removed.
+- Serverless caveats remain open with **DG-1**: cold-start latency before the first database-backed
+  response, function duration/timeout limits (relevant to `POST /api/v1/payments/callback` and AI
+  timeouts), per-instance-only in-memory state for the AI limiter (**A3/AI-1**), and Atlas
+  connection limits under many concurrent instances. No live Vercel deployment is claimed.
 
 ### 4.6 Backend deployment checklist
 
@@ -443,6 +478,10 @@ is host behaviour; the requirement is that the API never serves business traffic
       `paid` (§8).
 - [ ] Start command and runtime version match the verified `server/package.json` and hosting settings
       (§10).
+- [ ] If deployed as Vercel Functions: Root Directory is `cater-pro-server/`, the Express preset
+      detected `src/app.js`, `PORT` is not set and `VERCEL=1` is present, and a cold request to
+      `/api/v1/...` returns the JSON envelope (not a platform HTML error). When MongoDB is
+      unreachable the response is the generic `500` envelope and logs name no credentials.
 
 ---
 
@@ -989,6 +1028,9 @@ Notes on the table:
   the hosting platform runs its own install step from the lockfile is host-specific (**DG-1**).
 - No Node.js version is stated here as fact; the version is fixed by the `engines` field and the
   host runtime setting when the packages are created (**DG-3**).
+- For Vercel Functions, the Express preset selects the default-exported app in
+  `cater-pro-server/src/app.js` instead of running `npm start`; no compile step is needed. This
+  serverless path is implemented (§4.5) but remains **Unverified — DG-3** on a live host.
 
 ### 10.3 Verification procedure — to run once package configuration exists
 

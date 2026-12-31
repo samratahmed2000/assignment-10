@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { config } from './config/env.js';
 import apiRouter from './routes/index.js';
+import { ensureDatabase } from './middleware/ensureDatabase.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -27,7 +28,9 @@ app.use(
 
 app.use(requestLogger);
 
-app.use('/api/v1', apiRouter);
+// ensureDatabase keeps the app ready for serverless hosts that import this
+// exported app directly; traditional starts already connected in server.js.
+app.use('/api/v1', ensureDatabase, apiRouter);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -447,8 +447,8 @@ Zod is the single validation mechanism on the server and is mirrored on the clie
   `notFound` handler — never an HTML page, directory listing or framework default error.
 - Request middleware order follows `SYSTEM_ARCHITECTURE.md` §5:
   `express.json({ limit })` → CORS (single origin) → request logging (no secrets/tokens) →
-  route middleware (`verifyToken` → `requireRole` → `validate`) → controller → service →
-  `notFound` → single global `errorHandler`.
+  (serverless hosts: `ensureDatabase` for `/api/v1`) → route middleware (`verifyToken` →
+  `requireRole` → `validate`) → controller → service → `notFound` → single global `errorHandler`.
 - Methods are explicit per route. Only `GET`, `POST`, `PATCH`, `DELETE` (and `OPTIONS` preflight)
   are in use; state-changing operations are never performed on `GET`.
 - Register literal routes before parameterised ones (e.g. `/packages/mine` before `/packages/:id`)

@@ -305,7 +305,7 @@ Express holds:
 | Name | Purpose | Used by | Public / Secret | Example placeholder format |
 |---|---|---|---|---|
 | `NODE_ENV` | Runtime mode of the Express process. In production it must be `production` so that error responses stay generic and no stack traces or internal details are returned (`NFR-033`; `SECURITY_GUIDELINES.md` §16). | Express (`server/src/config/env.js`) | Server-side config (non-secret) | `production` (deployed) or `development` (local) |
-| `PORT` | TCP port the Express HTTP server listens on. Many hosting platforms assign it automatically. | Express server process | Server-side config (non-secret) | `<port-number>` (for example, a host-assigned port in production) |
+| `PORT` | TCP port the Express HTTP server listens on. Many hosting platforms assign it automatically. Not required on Vercel Functions, which invoke the exported app without a listening socket and set `VERCEL=1` (the config falls back to 3000 internally, unused); still required for `src/server.js` locally and on process hosts. | Express server process | Server-side config (non-secret) | `<port-number>` (for example, a host-assigned port in production) |
 | `CLIENT_ORIGIN` | The single browser origin allowed by CORS. Must be exactly the deployed Next.js origin: scheme + host + port, no trailing slash, no path, no wildcard. CORS allows only this origin, with methods `GET, POST, PATCH, DELETE` and headers `Content-Type` and `Authorization`; credentials are not shared across origins. | Express CORS middleware | Server-side config (non-secret, and **not** a `NEXT_PUBLIC_` variable) | `https://<client-domain>` (production) or `http://localhost:3000` (local; adjust to the local Next.js port) |
 
 Notes:
@@ -682,7 +682,7 @@ All AI configuration belongs to the **Express API only**:
 | `MONGODB_URI` | Yes — server runtime only (BetterAuth adapter) | Yes (Mongoose) | No | Same database in both deployments; secret |
 | `CLIENT_ORIGIN` | No | Yes (CORS) | No | Must be the exact Next.js browser origin; matches `BETTER_AUTH_URL` |
 | `NODE_ENV` | Not required by CaterPro's Next.js code (Next.js uses its own build/start modes) | Yes — `production` | No | Prevents verbose error output from Express in production (`NFR-033`) |
-| `PORT` | No (the hosting platform manages the Next.js server) | Yes, if the host requires it | No | Often assigned automatically by the platform |
+| `PORT` | No (the hosting platform manages the Next.js server) | Yes, if the host requires it (not required on Vercel Functions with `VERCEL=1`) | No | Often assigned automatically by the platform |
 | Payment gateway credentials (names **Pending #1**) | No | Yes — payment adapter only | No | Secret credentials; never in the Next.js app or browser |
 | `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_TIMEOUT_MS`, `AI_MAX_OUTPUT_TOKENS`, `AI_RATE_LIMIT_*` | No | Yes — AI adapter/limiter only | No | `AI_API_KEY` secret; the rest config; values/names partly pending (§9) |
 

@@ -233,7 +233,9 @@ envelope builder.
 
 1. `express.json()` body parsing with a size limit.
 2. CORS with a single configured origin.
-3. Request logging (no secrets or tokens logged).
+3. Request logging (no secrets or tokens logged). On serverless hosts that invoke the exported app
+   directly, `ensureDatabase` then opens or reuses the cached MongoDB connection for `/api/v1`
+   requests before route-matched middleware.
 4. Route-matched middleware: `verifyToken` → `requireRole(...)` → Zod `validate` → controller.
 5. Ownership check inside the service or a dedicated ownership middleware for `/:id` routes
    (`FR-009`).
@@ -582,11 +584,11 @@ client/
 ```
 server/
 ├── src/
-│   ├── server.js                       # Starts HTTP server after DB connection
-│   ├── app.js                          # Express app: middleware, routes, error handlers
+│   ├── server.js                       # Process-host entry: starts HTTP server after DB connection
+│   ├── app.js                          # Default-exported Express app (shared by server.js and serverless hosts)
 │   ├── config/
 │   │   ├── env.js                      # Loads and validates environment variables
-│   │   └── db.js                       # Mongoose connection
+│   │   └── db.js                       # Mongoose connection, cached across requests/invocations
 │   ├── routes/
 │   │   ├── index.js                    # Mounts each router under /api/v1
 │   │   ├── category.routes.js
@@ -619,6 +621,7 @@ server/
 │   │   ├── verifyToken.js
 │   │   ├── requireRole.js
 │   │   ├── validate.js                 # Runs a Zod schema against body, query or params
+│   │   ├── ensureDatabase.js           # Opens/reuses the cached DB connection before /api/v1 routes
 │   │   ├── errorHandler.js
 │   │   └── notFound.js
 │   ├── validators/                     # Zod schemas per resource and action

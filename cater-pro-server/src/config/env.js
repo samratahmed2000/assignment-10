@@ -4,7 +4,11 @@ import { fileURLToPath } from 'node:url';
 const envPath = fileURLToPath(new URL('../../.env', import.meta.url));
 dotenv.config({ path: envPath, quiet: true });
 
-const REQUIRED_NAMES = ['NODE_ENV', 'PORT', 'CLIENT_ORIGIN', 'MONGODB_URI', 'BETTER_AUTH_URL'];
+// Vercel Functions invoke the exported Express app directly instead of
+// src/server.js and inject VERCEL=1 at runtime, so no listening PORT is needed.
+const isVercelFunction = process.env.VERCEL === '1';
+const REQUIRED_NAMES = ['NODE_ENV', 'CLIENT_ORIGIN', 'MONGODB_URI', 'BETTER_AUTH_URL'];
+const READ_NAMES = [...REQUIRED_NAMES, 'PORT'];
 const VALID_NODE_ENVS = ['development', 'test', 'production'];
 
 const problems = [];
@@ -14,7 +18,7 @@ function read(name) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-const raw = Object.fromEntries(REQUIRED_NAMES.map((name) => [name, read(name)]));
+const raw = Object.fromEntries(READ_NAMES.map((name) => [name, read(name)]));
 
 for (const name of REQUIRED_NAMES) {
   if (!raw[name]) {
@@ -39,6 +43,11 @@ if (raw.PORT) {
   } else {
     port = parsed;
   }
+} else if (isVercelFunction) {
+  // Unused by Vercel Functions; keeps config.port a valid number for shared code.
+  port = 3000;
+} else {
+  problems.push('PORT is missing');
 }
 
 function parseOrigin(name, value, requireHttps) {
