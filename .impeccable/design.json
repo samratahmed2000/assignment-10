@@ -1,0 +1,862 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T15:47:33Z",
+  "title": "Design System: CaterPro",
+  "extensions": {
+    "colorMeta": {
+      "deep-peacock": {
+        "role": "Primary",
+        "displayName": "Deep Peacock",
+        "canonical": "#123F3D",
+        "purpose": "Primary actions, active sidebar items, brand fields, completed fill.",
+        "tonalRamp": [
+          "#163635",
+          "#206F6C",
+          "#2D9F9A",
+          "#41C9C3",
+          "#70D6D2",
+          "#A0E4E1",
+          "#D4EDEC",
+          "#EDF8F7"
+        ]
+      },
+      "deep-peacock-hover": {
+        "role": "Primary",
+        "displayName": "Peacock Hover",
+        "canonical": "#0C3130",
+        "purpose": "Hover and pressed state for Deep Peacock surfaces.",
+        "tonalRamp": [
+          "#153837",
+          "#1C7370",
+          "#28A4A1",
+          "#3ACFCB",
+          "#6CDBD8",
+          "#9DE7E5",
+          "#D2EEEE",
+          "#ECF8F8"
+        ]
+      },
+      "service-white": {
+        "role": "Neutral",
+        "displayName": "Service White",
+        "canonical": "#FFFDF7",
+        "purpose": "Cards, inputs, popovers, dialogs, public navbar.",
+        "tonalRamp": [
+          "#43350A",
+          "#8F6B00",
+          "#CC9900",
+          "#FFC20A",
+          "#FFD147",
+          "#FFE085",
+          "#F7ECC9",
+          "#FCF7E9"
+        ]
+      },
+      "ink": {
+        "role": "Neutral",
+        "displayName": "Ink",
+        "canonical": "#172522",
+        "purpose": "Body and heading text on light surfaces.",
+        "tonalRamp": [
+          "#202D2A",
+          "#375851",
+          "#4E7E74",
+          "#68A195",
+          "#8EB9AF",
+          "#B4D0CA",
+          "#DBE6E3",
+          "#F0F4F4"
+        ]
+      },
+      "programme-paper": {
+        "role": "Neutral",
+        "displayName": "Programme Paper",
+        "canonical": "#F5F0E6",
+        "purpose": "Default page ground for public and dashboard content.",
+        "tonalRamp": [
+          "#332A1A",
+          "#665229",
+          "#92753A",
+          "#B99650",
+          "#CBB07C",
+          "#DCCBA8",
+          "#EAE4D7",
+          "#F6F4EE"
+        ]
+      },
+      "woven-sand": {
+        "role": "Neutral",
+        "displayName": "Woven Sand",
+        "canonical": "#ECE4D5",
+        "purpose": "Muted sections, dashboard sidebar, table header, skeleton base.",
+        "tonalRamp": [
+          "#312A1B",
+          "#62502C",
+          "#8C7240",
+          "#B39356",
+          "#C6AE81",
+          "#D9C9AB",
+          "#E9E3D8",
+          "#F6F3EF"
+        ]
+      },
+      "marigold": {
+        "role": "Secondary",
+        "displayName": "Marigold",
+        "canonical": "#E6A21E",
+        "purpose": "Signal accent: wordmark dot, active rule, step markers, dark focus ring.",
+        "tonalRamp": [
+          "#3D2E0F",
+          "#815A0E",
+          "#B88014",
+          "#E7A423",
+          "#EDBB5A",
+          "#F3D191",
+          "#F3E6CE",
+          "#FAF5EB"
+        ]
+      },
+      "marigold-soft": {
+        "role": "Secondary",
+        "displayName": "Marigold Soft",
+        "canonical": "#FBEBC7",
+        "purpose": "Soft pending background.",
+        "tonalRamp": [
+          "#3F300D",
+          "#855F0A",
+          "#BE880E",
+          "#EFAD1B",
+          "#F3C254",
+          "#F7D68D",
+          "#F4E8CD",
+          "#FBF5EA"
+        ]
+      },
+      "marigold-ink": {
+        "role": "Secondary",
+        "displayName": "Marigold Ink",
+        "canonical": "#6F4A00",
+        "purpose": "Text on Marigold Soft.",
+        "tonalRamp": [
+          "#43300A",
+          "#8F5F00",
+          "#CC8800",
+          "#FFAD0A",
+          "#FFC247",
+          "#FFD685",
+          "#F7E8C9",
+          "#FCF5E9"
+        ]
+      },
+      "muted-foreground": {
+        "role": "Neutral",
+        "displayName": "Muted Foreground",
+        "canonical": "#58665F",
+        "purpose": "Secondary text, captions, helper copy, placeholders.",
+        "tonalRamp": [
+          "#242826",
+          "#424D47",
+          "#5E6E66",
+          "#7C8E85",
+          "#9CAAA3",
+          "#BDC6C2",
+          "#DFE2E0",
+          "#F2F3F2"
+        ]
+      },
+      "border-sand": {
+        "role": "Neutral",
+        "displayName": "Border Sand",
+        "canonical": "#DCD2C0",
+        "purpose": "1px dividers and decorative card borders.",
+        "tonalRamp": [
+          "#2E291E",
+          "#5C4D33",
+          "#836E49",
+          "#A88F62",
+          "#BDAB89",
+          "#D3C7B0",
+          "#E7E2DA",
+          "#F5F3F0"
+        ]
+      },
+      "input-line": {
+        "role": "Neutral",
+        "displayName": "Input Line",
+        "canonical": "#878A7C",
+        "purpose": "1px boundary for form controls and checkboxes.",
+        "tonalRamp": [
+          "#272825",
+          "#4A4B43",
+          "#696C60",
+          "#898C7E",
+          "#A6A89E",
+          "#C4C5BE",
+          "#E1E2DF",
+          "#F3F3F2"
+        ]
+      },
+      "focus-ring": {
+        "role": "Focus",
+        "displayName": "Focus Ring",
+        "canonical": "#8C5A12",
+        "purpose": "2px focus ring on light surfaces.",
+        "tonalRamp": [
+          "#3C2A10",
+          "#7F5110",
+          "#B57417",
+          "#E39626",
+          "#EAB05C",
+          "#F1CA93",
+          "#F2E4CF",
+          "#FAF4EB"
+        ]
+      },
+      "focus-ring-on-dark": {
+        "role": "Focus",
+        "displayName": "Focus Ring on Dark",
+        "canonical": "#F5C15A",
+        "purpose": "2px focus ring on Deep Peacock fields.",
+        "tonalRamp": [
+          "#402F0D",
+          "#875C08",
+          "#C0840C",
+          "#F1A818",
+          "#F5BE52",
+          "#F8D48C",
+          "#F5E7CC",
+          "#FBF5EA"
+        ]
+      },
+      "chili": {
+        "role": "Feedback",
+        "displayName": "Chili",
+        "canonical": "#B03327",
+        "purpose": "Destructive actions, validation errors, rejected/failed semantics.",
+        "tonalRamp": [
+          "#391714",
+          "#75221A",
+          "#A73025",
+          "#D34437",
+          "#DE7369",
+          "#E9A29B",
+          "#EFD4D2",
+          "#F8EDEC"
+        ]
+      },
+      "chili-soft": {
+        "role": "Feedback",
+        "displayName": "Chili Soft",
+        "canonical": "#F9E2DD",
+        "purpose": "Rejected and failed badge background.",
+        "tonalRamp": [
+          "#3A1912",
+          "#792715",
+          "#AD381F",
+          "#DA4E2F",
+          "#E37A63",
+          "#EDA697",
+          "#F0D6D0",
+          "#F9EEEC"
+        ]
+      },
+      "chili-ink": {
+        "role": "Feedback",
+        "displayName": "Chili Ink",
+        "canonical": "#8A251B",
+        "purpose": "Rejected and failed badge text.",
+        "tonalRamp": [
+          "#3A1613",
+          "#772017",
+          "#AB2E21",
+          "#D74132",
+          "#E17165",
+          "#EBA099",
+          "#F0D4D1",
+          "#F9EDEC"
+        ]
+      },
+      "curry-leaf": {
+        "role": "Feedback",
+        "displayName": "Curry Leaf",
+        "canonical": "#1E6247",
+        "purpose": "Verified Paid badge fill.",
+        "tonalRamp": [
+          "#173529",
+          "#216D4F",
+          "#309C71",
+          "#44C692",
+          "#72D4AD",
+          "#A1E2C8",
+          "#D4EDE3",
+          "#EDF7F3"
+        ]
+      },
+      "curry-soft": {
+        "role": "Feedback",
+        "displayName": "Curry Soft",
+        "canonical": "#DDEEE4",
+        "purpose": "Confirmed badge background.",
+        "tonalRamp": [
+          "#1D3025",
+          "#305F43",
+          "#448860",
+          "#5CAD7D",
+          "#85C29E",
+          "#ADD6BE",
+          "#D9E8DF",
+          "#EFF5F2"
+        ]
+      },
+      "curry-ink": {
+        "role": "Feedback",
+        "displayName": "Curry Ink",
+        "canonical": "#14503A",
+        "purpose": "Confirmed badge text.",
+        "tonalRamp": [
+          "#15372B",
+          "#1D7253",
+          "#29A376",
+          "#3BCE98",
+          "#6CDAB2",
+          "#9DE7CC",
+          "#D3EEE4",
+          "#EDF8F4"
+        ]
+      },
+      "info-soft": {
+        "role": "Feedback",
+        "displayName": "Info Soft",
+        "canonical": "#E1ECF5",
+        "purpose": "In Progress badge background.",
+        "tonalRamp": [
+          "#182835",
+          "#244B6B",
+          "#336B99",
+          "#478BC2",
+          "#75A8D1",
+          "#A3C5E0",
+          "#D5E2EC",
+          "#EDF3F7"
+        ]
+      },
+      "info-ink": {
+        "role": "Feedback",
+        "displayName": "Info Ink",
+        "canonical": "#1D445C",
+        "purpose": "In Progress badge text.",
+        "tonalRamp": [
+          "#172A35",
+          "#22506D",
+          "#31739B",
+          "#4594C4",
+          "#73AFD3",
+          "#A2C9E2",
+          "#D4E3EC",
+          "#EDF3F7"
+        ]
+      },
+      "prep-soft": {
+        "role": "Feedback",
+        "displayName": "Prep Soft",
+        "canonical": "#E2ECEF",
+        "purpose": "Preparation badge background.",
+        "tonalRamp": [
+          "#1E2B2F",
+          "#33535C",
+          "#497683",
+          "#6198A8",
+          "#89B1BE",
+          "#B0CBD3",
+          "#DAE4E7",
+          "#EFF4F5"
+        ]
+      },
+      "prep-ink": {
+        "role": "Feedback",
+        "displayName": "Prep Ink",
+        "canonical": "#164E5A",
+        "purpose": "Preparation badge text.",
+        "tonalRamp": [
+          "#153238",
+          "#1C6373",
+          "#288EA4",
+          "#3AB5CF",
+          "#6BC7DB",
+          "#9DDAE7",
+          "#D2E9EE",
+          "#ECF6F8"
+        ]
+      },
+      "plum-soft": {
+        "role": "Feedback",
+        "displayName": "Plum Soft",
+        "canonical": "#EEE3EC",
+        "purpose": "Refunded badge background.",
+        "tonalRamp": [
+          "#2D1F2B",
+          "#593653",
+          "#7F4D76",
+          "#A36798",
+          "#BA8DB1",
+          "#D1B3CB",
+          "#E6DBE4",
+          "#F5F0F4"
+        ]
+      },
+      "plum-ink": {
+        "role": "Feedback",
+        "displayName": "Plum Ink",
+        "canonical": "#593654",
+        "purpose": "Refunded badge text.",
+        "tonalRamp": [
+          "#2D1F2B",
+          "#593654",
+          "#7F4D78",
+          "#A3679A",
+          "#BA8DB3",
+          "#D1B3CC",
+          "#E6DBE4",
+          "#F5F0F4"
+        ]
+      },
+      "awaiting-payment": {
+        "role": "Status",
+        "displayName": "Awaiting Payment",
+        "canonical": "#F6C453",
+        "purpose": "Strong fill for completed-unpaid Awaiting Payment badge.",
+        "tonalRamp": [
+          "#40300C",
+          "#886007",
+          "#C28A0A",
+          "#F3AF16",
+          "#F6C351",
+          "#F9D78B",
+          "#F5E8CC",
+          "#FBF6EA"
+        ]
+      },
+      "awaiting-payment-ink": {
+        "role": "Status",
+        "displayName": "Awaiting Ink",
+        "canonical": "#3D2A00",
+        "purpose": "Text and icon on Awaiting Payment fill.",
+        "tonalRamp": [
+          "#43310A",
+          "#8F6200",
+          "#CC8C00",
+          "#FFB30A",
+          "#FFC647",
+          "#FFD985",
+          "#F7E9C9",
+          "#FCF6E9"
+        ]
+      },
+      "chart-1": {
+        "role": "Chart",
+        "displayName": "Chart 1 — Deep Green",
+        "canonical": "#1B5E4A",
+        "purpose": "First categorical chart series.",
+        "tonalRamp": [
+          "#16362D",
+          "#206F57",
+          "#2E9E7D",
+          "#41C8A0",
+          "#70D6B8",
+          "#A0E4CF",
+          "#D4EDE6",
+          "#EDF8F4"
+        ]
+      },
+      "chart-2": {
+        "role": "Chart",
+        "displayName": "Chart 2 — Amber",
+        "canonical": "#A65C09",
+        "purpose": "Second categorical chart series.",
+        "tonalRamp": [
+          "#40280D",
+          "#874B07",
+          "#C26B0A",
+          "#F28B17",
+          "#F6A851",
+          "#F9C58B",
+          "#F5E2CC",
+          "#FBF3EA"
+        ]
+      },
+      "chart-3": {
+        "role": "Chart",
+        "displayName": "Chart 3 — Peacock Teal",
+        "canonical": "#1E6B75",
+        "purpose": "Third categorical chart series.",
+        "tonalRamp": [
+          "#153337",
+          "#1D6872",
+          "#2A94A2",
+          "#3CBCCD",
+          "#6DCDDA",
+          "#9EDEE6",
+          "#D3EBEE",
+          "#EDF7F8"
+        ]
+      },
+      "chart-4": {
+        "role": "Chart",
+        "displayName": "Chart 4 — Chili",
+        "canonical": "#B34234",
+        "purpose": "Fourth categorical chart series.",
+        "tonalRamp": [
+          "#361A16",
+          "#6F2920",
+          "#9E3A2E",
+          "#C85041",
+          "#D67C71",
+          "#E3A8A0",
+          "#EDD7D4",
+          "#F8EEED"
+        ]
+      },
+      "chart-5": {
+        "role": "Chart",
+        "displayName": "Chart 5 — Plum",
+        "canonical": "#6D4C7D",
+        "purpose": "Fifth categorical chart series.",
+        "tonalRamp": [
+          "#291F2D",
+          "#4D3659",
+          "#6F4D7F",
+          "#8F67A2",
+          "#AB8DBA",
+          "#C7B3D1",
+          "#E2DBE6",
+          "#F3F0F5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero H1 at lg and above."
+      },
+      "display-mobile": {
+        "displayName": "Display Mobile",
+        "purpose": "Home hero H1 below lg."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page H1 on public inner pages and dashboard pages at md+."
+      },
+      "headline-mobile": {
+        "displayName": "Headline Mobile",
+        "purpose": "Page H1 below md."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Section H2 at md+."
+      },
+      "section-mobile": {
+        "displayName": "Section Mobile",
+        "purpose": "Section H2 below md."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and dialog titles, H3."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Package price per person and booking amount summary."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Dashboard stat values."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and descriptions."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Table cells, form inputs, secondary descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, badge text, compact control labels."
+      },
+      "overline": {
+        "displayName": "Overline",
+        "purpose": "Short section kickers, step numbers, category labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Helper text, metadata, timestamps, qualifiers."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Table body text."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All button labels and CTA labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(23, 37, 34, 0.06), 0 10px 24px -16px rgba(23, 37, 34, 0.18)",
+        "purpose": "Cards and popovers at rest."
+      },
+      {
+        "name": "overlay",
+        "value": "0 24px 64px -20px rgba(23, 37, 34, 0.32), 0 4px 12px rgba(23, 37, 34, 0.08)",
+        "purpose": "Dialogs, sheets, dropdowns and toasts."
+      },
+      {
+        "name": "focus",
+        "value": "0 0 0 2px #FFFDF7, 0 0 0 4px #8C5A12",
+        "purpose": "Default focus ring on light surfaces."
+      },
+      {
+        "name": "focus-dark",
+        "value": "0 0 0 2px #123F3D, 0 0 0 4px #F5C15A",
+        "purpose": "Focus ring on Deep Peacock fields."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Hover, press and colour feedback."
+      },
+      {
+        "name": "duration-standard",
+        "value": "220ms",
+        "purpose": "Dropdowns, badges and small state changes."
+      },
+      {
+        "name": "duration-entrance",
+        "value": "280ms",
+        "purpose": "Section/card entrances and media hover zoom."
+      },
+      {
+        "name": "duration-overlay-enter",
+        "value": "240ms",
+        "purpose": "Dialog and sheet entry."
+      },
+      {
+        "name": "duration-overlay-exit",
+        "value": "160ms",
+        "purpose": "Dialog and sheet exit."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "All entrances and state changes."
+      },
+      {
+        "name": "ease-exit",
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "All exits."
+      },
+      {
+        "name": "stagger-step",
+        "value": "60ms",
+        "purpose": "Sequential reveal for at most four items."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default primary action; Deep Peacock fill with Service White text.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Explore Catering Services</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:10px;background:#123F3D;color:#FFFDF7;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;font-size:.9375rem;font-weight:600;line-height:1.2;letter-spacing:.01em;cursor:pointer;transition:background 150ms cubic-bezier(.2,0,0,1),transform 150ms cubic-bezier(.2,0,0,1)}.ds-btn-primary:hover{background:#0C3130}.ds-btn-primary:active{background:#092827;transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFDF7,0 0 0 4px #8C5A12}.ds-btn-primary:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative action, outlined on light surfaces.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">View Details</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid #878A7C;border-radius:10px;background:#FFFDF7;color:#123F3D;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;font-size:.9375rem;font-weight:600;line-height:1.2;letter-spacing:.01em;cursor:pointer;transition:background 150ms cubic-bezier(.2,0,0,1),border-color 150ms cubic-bezier(.2,0,0,1)}.ds-btn-secondary:hover{background:#F5F0E6;border-color:#123F3D}.ds-btn-secondary:active{background:#ECE4D5}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFDF7,0 0 0 4px #8C5A12}.ds-btn-secondary:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Destructive confirmation action in Chili.",
+      "html": "<button class=\"ds-btn-destructive\" type=\"button\">Delete package</button>",
+      "css": ".ds-btn-destructive{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:10px;background:#B03327;color:#FFFDF7;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;font-size:.9375rem;font-weight:600;line-height:1.2;letter-spacing:.01em;cursor:pointer;transition:background 150ms cubic-bezier(.2,0,0,1),transform 150ms cubic-bezier(.2,0,0,1)}.ds-btn-destructive:hover{background:#92281F}.ds-btn-destructive:active{background:#7A211A;transform:translateY(1px)}.ds-btn-destructive:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFDF7,0 0 0 4px #8C5A12}.ds-btn-destructive:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "44px form control with Input Line border and shared focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Package name</span><input class=\"ds-input\" type=\"text\" placeholder=\"e.g. Royal Wedding Feast\" value=\"\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif}.ds-label{font-size:.875rem;font-weight:600;line-height:1.4;color:#172522}.ds-input{height:44px;box-sizing:border-box;width:100%;padding:0 12px;border:1px solid #878A7C;border-radius:10px;background:#FFFDF7;color:#172522;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;font-size:.875rem;line-height:1.5;transition:border-color 150ms cubic-bezier(.2,0,0,1)}.ds-input::placeholder{color:#58665F}.ds-input:hover{border-color:#58665F}.ds-input:focus-visible{outline:none;border-color:#123F3D;box-shadow:0 0 0 2px #FFFDF7,0 0 0 4px #8C5A12}.ds-input[aria-invalid='true']{border-color:#B03327}"
+    },
+    {
+      "name": "Awaiting Payment Badge",
+      "kind": "chip",
+      "refersTo": "badge-awaiting-payment",
+      "description": "Derived status for a completed booking with no paid transaction; text + icon, never colour alone.",
+      "html": "<span class=\"ds-badge-awaiting\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>Awaiting Payment</span>",
+      "css": ".ds-badge-awaiting{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 10px;border:1px solid rgba(61,42,0,.2);border-radius:9999px;background:#F6C453;color:#3D2A00;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;font-size:.875rem;font-weight:600;line-height:1.4;white-space:nowrap}"
+    },
+    {
+      "name": "Package Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The single package card used on Home, /packages and customer packages; 4:3 media, equal-height body.",
+      "html": "<article class=\"ds-package-card\"><div class=\"ds-package-media\" role=\"img\" aria-label=\"Dish placeholder; real package photo renders here\"><span class=\"ds-dish-mark\"></span></div><div class=\"ds-package-body\"><p class=\"ds-overline\">Wedding</p><h3 class=\"ds-package-title\">Royal Wedding Feast</h3><p class=\"ds-package-desc\">A generous multi-course menu for large celebrations, served with care.</p><div class=\"ds-package-meta\"><p class=\"ds-price\">BDT 1,250 <span class=\"ds-price-unit\">/person</span></p><p class=\"ds-caption\">Minimum 100 guests</p></div><button class=\"ds-btn-secondary ds-package-cta\" type=\"button\">View Details</button></div></article>",
+      "css": ".ds-package-card{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #DCD2C0;border-radius:16px;background:#FFFDF7;color:#172522;box-shadow:0 1px 2px rgba(23,37,34,.06),0 10px 24px -16px rgba(23,37,34,.18);font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;transition:transform 280ms cubic-bezier(.2,0,0,1),border-color 280ms cubic-bezier(.2,0,0,1)}.ds-package-card:hover{transform:translateY(-2px);border-color:rgba(18,63,61,.4)}.ds-package-media{position:relative;aspect-ratio:4/3;background:#ECE4D5;display:flex;align-items:center;justify-content:center}.ds-dish-mark{width:48px;height:48px;border-radius:9999px;border:2px solid #123F3D;box-shadow:inset 0 0 0 6px #F5F0E6}.ds-package-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:20px}.ds-overline{margin:0;color:#123F3D;font-size:.75rem;font-weight:700;line-height:1.3;letter-spacing:.08em;text-transform:uppercase}.ds-package-title{margin:0;font-family:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.012em}.ds-package-desc{margin:0;color:#58665F;font-size:.875rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ds-package-meta{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:8px}.ds-price{margin:0;font-family:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;font-size:1.375rem;font-weight:600;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.ds-price-unit{font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;font-size:.8125rem;font-weight:400;color:#58665F}.ds-caption{margin:0;color:#58665F;font-size:.8125rem;line-height:1.45}.ds-package-cta{width:100%;margin-top:8px;height:44px;border-radius:10px;border:1px solid #878A7C;background:#FFFDF7;color:#123F3D;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;font-size:.9375rem;font-weight:600;cursor:pointer}.ds-package-cta:hover{background:#F5F0E6;border-color:#123F3D}.ds-package-cta:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFDF7,0 0 0 4px #8C5A12}"
+    },
+    {
+      "name": "Programme Timeline",
+      "kind": "custom",
+      "description": "Signature read-only booking lifecycle rail: Pending, Confirmed, Preparation, In Progress, Completed.",
+      "html": "<ol class=\"ds-timeline\" aria-label=\"Booking progress\"><li class=\"ds-step ds-step-done\"><span class=\"ds-node\">✓</span><span class=\"ds-step-label\">Pending</span></li><li class=\"ds-step ds-step-done\"><span class=\"ds-node\">✓</span><span class=\"ds-step-label\">Confirmed</span></li><li class=\"ds-step ds-step-current\" aria-current=\"step\"><span class=\"ds-node\">3</span><span class=\"ds-step-label\">Preparation <em>Current</em></span></li><li class=\"ds-step\"><span class=\"ds-node\">4</span><span class=\"ds-step-label\">In Progress</span></li><li class=\"ds-step\"><span class=\"ds-node\">5</span><span class=\"ds-step-label\">Completed</span></li></ol>",
+      "css": ".ds-timeline{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif}.ds-step{position:relative;display:flex;flex:1 1 120px;flex-direction:column;align-items:flex-start;gap:8px;padding:0 12px 0 0;color:#58665F;font-size:.75rem;font-weight:700;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}.ds-step::after{content:'';position:absolute;left:36px;right:4px;top:13px;height:2px;background:#DCD2C0}.ds-step:last-child::after{display:none}.ds-node{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #DCD2C0;border-radius:9999px;background:#FFFDF7;color:#172522;font-size:.75rem;font-weight:700;letter-spacing:0}.ds-step-done .ds-node{background:#123F3D;border-color:#123F3D;color:#FFFDF7}.ds-step-done::after{background:#123F3D}.ds-step-current .ds-node{background:#123F3D;border-color:#123F3D;color:#FFFDF7;box-shadow:0 0 0 2px #E6A21E}.ds-step-current .ds-step-label{color:#123F3D}.ds-step-label em{display:block;font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:#172522}"
+    },
+    {
+      "name": "Dashboard Sidebar Active Item",
+      "kind": "nav",
+      "refersTo": "sidebar-active-item",
+      "description": "Active dashboard navigation row with Deep Peacock fill, Service White text and a Marigold left bar.",
+      "html": "<nav class=\"ds-sidebar\" aria-label=\"Manager dashboard\"><p class=\"ds-sidebar-role\">Catering Manager</p><a class=\"ds-nav-item ds-nav-item-active\" href=\"#\" aria-current=\"page\">Overview</a><a class=\"ds-nav-item\" href=\"#\">Packages</a><a class=\"ds-nav-item\" href=\"#\">Booking Requests</a><a class=\"ds-nav-item\" href=\"#\">Confirmed Events</a></nav>",
+      "css": ".ds-sidebar{display:flex;flex-direction:column;gap:4px;width:264px;max-width:100%;box-sizing:border-box;padding:16px 12px;border-right:1px solid #DCD2C0;background:#ECE4D5;font-family:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif}.ds-sidebar-role{margin:0 0 8px;padding:0 12px;color:#58665F;font-size:.75rem;font-weight:700;line-height:1.3;letter-spacing:.08em;text-transform:uppercase}.ds-nav-item{display:flex;align-items:center;height:44px;padding:0 12px;border-radius:10px;color:#172522;font-size:.875rem;font-weight:500;text-decoration:none;transition:background 150ms cubic-bezier(.2,0,0,1)}.ds-nav-item:hover{background:rgba(255,253,247,.6)}.ds-nav-item:focus-visible{outline:none;box-shadow:0 0 0 2px #F5F0E6,0 0 0 4px #8C5A12}.ds-nav-item-active{background:#123F3D;color:#FFFDF7;font-weight:600;box-shadow:inset 3px 0 0 #E6A21E}.ds-nav-item-active:hover{background:#0C3130}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Service Programme",
+    "overview": "Picture an event morning in Dhaka: a printed programme card rests on warm linen beside a marigold garland, while behind the scenes a crisp front-of-house run sheet sits clipped to the service pass. The first object welcomes guests and sets the order of the day; the second keeps every course, table and status moving on time. CaterPro lives where those two objects meet — generous hospitality in front, quiet operational precision underneath.\n\nThe world is built from the printed **order of ceremonies** and the **service run sheet**: numbered programme entries, double rules, clear state labels, a timeline that advances only when the work advances. On public pages this becomes an editorial, photography-led invitation — deep peacock brand fields, marigold signals, confident grotesque display type and real food/event imagery. Inside the dashboards the same system settles into a calm light workspace: programme paper, service-white cards, woven-sand chrome, tabular numbers and consistent status badges. Pay-after-completion is not a marketing badge bolted on at the end; it is the programme's final movement, visible in the booking timeline.\n\nThis is deliberately **not** the category default: no warm-beige ground with a high-contrast serif and terracotta accent, no dark neon SaaS dashboard, no glassmorphism, no grid of identical floating cards, no stock handshake photography. Warmth comes from real imagery, paper tone, marigold signal and expressive headings; trust comes from strong contrast, crisp rules, plain labels and data surfaces that behave like a well-run service.\n\n**Motion grammar.** Motion is brief, directional and functional — it confirms a change of state or reveals hierarchy, never decorates idle time. Shared tokens: `duration-fast` `150ms` for hover, press and colour feedback; `duration-standard` `220ms` for dropdowns, badges and small state changes; `duration-entrance` `280ms` for section/card entrances and media hover zoom; `duration-overlay` `240ms` enter and `160ms` exit for dialogs and sheets; `ease-standard` `cubic-bezier(0.2, 0, 0, 1)` for all entrances and state changes; `ease-exit` `cubic-bezier(0.4, 0, 1, 1)` for exits; stagger step `60ms` for at most four items. Animate only `transform` and `opacity` (plus colour/border transitions); never animate layout properties or loop decorative motion. Under `prefers-reduced-motion: reduce`, Motion's `MotionConfig reducedMotion=\"user\"` plus CSS media queries collapse durations to `0.01ms` and remove transforms, parallax and shimmer; content appears in its final state. All values live in one shared `lib/motion.ts` config and CSS custom properties.",
+    "keyCharacteristics": [
+      "Photography-led public surfaces with deep peacock fields, programme paper and a marigold signal.",
+      "Two type voices: **Bricolage Grotesque** for display, headings, prices and stats; **Schibsted Grotesk** for body, UI, labels, tables and controls.",
+      "Restrained, light dashboards: tonal layering, 1px sand borders, low soft shadows, no decoration that competes with numbers or status.",
+      "The **Programme Rule**, the marigold wordmark dot and the booking **Programme Timeline** are the recurring signatures; they appear sparingly, never on every element.",
+      "One shared token set, one button style, one badge vocabulary, one card and table language across the public site and all three dashboards.",
+      "Light theme only; BDT currency and the date patterns below; WCAG 2.1 AA contrast and keyboard focus built into the palette."
+    ],
+    "rules": [
+      {
+        "name": "The State Ladder Rule",
+        "body": "Never collapse booking status and payment status into one badge. Render them side by side (or one per labelled field) so a completed event can truthfully read \"Completed\" and \"Awaiting Payment\" at the same time. `completed` never means `paid`; `paid` never changes `bookingStatus`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Peacock Field Rule",
+        "body": "Deep Peacock owns large public brand fields (hero programme panel, partner CTA, footer) and primary actions. Long body copy never sits directly on Peacock; it always sits on Programme Paper or Service White with Ink or Muted Foreground text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marigold Signal Rule",
+        "body": "Marigold marks the thing to notice — the wordmark dot, the active underline, one step marker, the Programme Rule cap, a focus ring on dark, or a highlighted metric. It is rationed, never body text on a light surface, and never the only indicator of status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Contrast Rule",
+        "body": "Dashboards and all body copy live on Programme Paper or Service White. Saturated fields are for brand moments, buttons and badges — not dashboard backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Bricolage Grotesque is for display, headings, prices and stat values; Schibsted Grotesk is for every paragraph, control, label, table cell and badge. No exceptions and no third family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Every price, total, guest count, percentage, stat value, date-time and identifier uses `font-variant-numeric: tabular-nums`, right-aligned in tables and aligned in stat rows.",
+        "section": "typography"
+      },
+      {
+        "name": "The Programme Overline Rule",
+        "body": "Uppercase `overline` text is a short marker — `01 · Explore`, `Wedding`, `Booking status` — never a sentence, never a substitute for a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The 1200 Container Rule",
+        "body": "Public editorial content aligns to the `1200px` container; nothing invents a second page width.",
+        "section": "layout"
+      },
+      {
+        "name": "The Full-Width Dashboard Rule",
+        "body": "Dashboards use the full width available after the sidebar and content padding; no marketing max-width narrows the work area.",
+        "section": "layout"
+      },
+      {
+        "name": "The 44px Touch Rule",
+        "body": "Every interactive control offers at least a 44×44px touch target, including icon buttons and table row actions.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper First Rule",
+        "body": "Try tone and a 1px border before adding a shadow; if a surface still needs to separate from the page, use `--shadow-card` once.",
+        "section": "elevation & depth"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "Every floating surface uses `--shadow-overlay`; every resting card uses `--shadow-card` or no shadow. No mixed or custom shadow styles.",
+        "section": "elevation & depth"
+      },
+      {
+        "name": "The Soft Rectangle Rule",
+        "body": "Cards, inputs and dialogs use rectangles from the shared radius scale. Pills are reserved for badges, chips and avatars.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Once-Per-Section Rule",
+        "body": "The Programme Rule and numbered markers orient a section or timeline once; repeating them on every row turns a signature into noise.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use only the semantic tokens in this file (mapped to CSS variables and Tailwind theme utilities) for colour, type, spacing, radius, shadow, motion and focus.",
+      "**Do** lead public pages with real food/event imagery and Deep Peacock/Marigold programme fields, keeping all body copy on Programme Paper or Service White.",
+      "**Do** use Bricolage Grotesque for display, headings, prices and stats, and Schibsted Grotesk for everything else; keep `tabular-nums` on all money, counts, dates and identifiers.",
+      "**Do** format currency as `BDT 85,000`, date as `18 Apr 2026`, and date-time as `18 Apr 2026, 12:00 PM`; label booking amounts as the system-calculated total.",
+      "**Do** use the Programme Rule, numbered step markers, marigold wordmark dot and Programme Timeline sparingly as consistent signatures.",
+      "**Do** use one shared `StatusBadge` mapping with text + icon; render booking and payment status separately and label completed-unpaid bookings **Awaiting Payment**.",
+      "**Do** use the single shadcn `Button` primitive with the variants above, one primary action per view, and full-width primary buttons on mobile forms.",
+      "**Do** design every view's loading skeleton, empty, error, validation, success, disabled and permission-denied states, and verify at 360, 768 and 1280px with keyboard and reduced motion.",
+      "**Do** keep the 1200px public container, full-width dashboards, 44px touch targets, 1px borders and the shared radius/ascending shadow tokens.",
+      "**Do** keep the light theme only and preserve the server as the single source of truth for prices, totals, statuses and permissions."
+    ],
+    "donts": [
+      "**Don't** use a generic cream/off-white + high-contrast serif (Playfair, Cormorant, Fraunces, Lora, DM Serif, etc.) + terracotta restaurant template, or any previous module/session project style.",
+      "**Don't** use dark neon SaaS dashboards, glassmorphism, blur panels, glow effects, decorative gradients, parallax excess, particles, bouncing buttons or 3D charts (`NFR-011`).",
+      "**Don't** use raw hex values, `rgb()`, or off-system Tailwind palette classes (`bg-red-500`, `text-emerald-700`) in components; no arbitrary radii, shadows, fonts or spacing values.",
+      "**Don't** set body copy, table cells or form labels in Bricolage Grotesque, or set headings/hero in Schibsted Grotesk; don't use a third font family for IDs.",
+      "**Don't** use marigold as body text on light surfaces or white text on marigold fills; never use colour alone for status, errors, charts or required fields.",
+      "**Don't** repeat the Programme Rule on every card, add cut-corner/ticket-notch gimmicks, or turn the style into a costume of kitchen tickets and chits.",
+      "**Don't** merge booking and payment statuses, show \"Paid\" before backend confirmation, offer a Pay action before `completed`, show a manual \"mark as paid\" control, or show refund actions while",
+      "**Don't** add client-side price/total/status editing, manager price-negotiation fields, standalone menu pages or routes, or any capability forbidden by `RST-001`–`RST-014`.",
+      "**Don't** fabricate photos, testimonials, seeded content, upload widgets, contact delivery or newsletter backend behaviour; don't present optional `OPT-001`–`OPT-004` features.",
+      "**Don't** build dark mode (**D2**), fix a charting library (**Pending #12**), or assume any other open Pending Decision from `AGENTS.md` §13 while implementing the system."
+    ]
+  }
+}
