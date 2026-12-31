@@ -186,10 +186,30 @@ to `/signin` or `/signup` for the same reason. Restore role-dashboard callbacks 
 exist. An already-signed-in visitor on either page sees the same clear signed-in state after the
 session skeleton resolves.
 
-**Route naming note.** The scaffold currently places the pages at `/signup` and `/signin`. The
-route map in `AGENTS.md` §7 and `UI_UX_GUIDELINES.md` §10.5 names them `/register` and `/login`;
-this mismatch is recorded as an open consistency item and must be resolved before navigation,
-route guards or acceptance verification depend on the final paths.
+**Public navbar implementation note.** `components/layout/Navbar.tsx` is a client component rendered
+by `app/(site)/layout.tsx` and follows the public-navbar rules in `DESIGN.md` and
+`UI_UX_GUIDELINES.md` §9.1. It renders `/logo.jpg` with the CaterPro wordmark, links `Home` (`/`),
+`Catering Services` (`/packages`), `About Us` (`/about`) and `Contact` (`/contact`) with an active
+state, and switches on the BetterAuth session: anonymous visitors get `Login` (`/signin`) and
+`Register` (`/signup`); signed-in users get an avatar (the Google/profile image when present,
+otherwise initials) with a dropdown showing name, email, role label (`customer`, `manager` or
+`admin`), a `Dashboard` link to the role's home (`/dashboard/customer`, `/dashboard/manager` or
+`/dashboard/admin`) and `Logout`. Those dashboard routes do not exist yet; the navbar links to
+their planned paths. While the session is loading the navbar shows Woven Sand skeletons and never
+flashes Login/Register. On below-`lg` viewports a 44px menu trigger opens a right-side `Sheet` on
+Programme Paper with the same links and auth actions, a 44px close control, initial focus on the
+sheet title, focus trapped while open and returned to the trigger on close; selecting a link closes
+the sheet. `Logout` calls BetterAuth `signOut`, shows a success toast (`Logged out`) or an error
+toast on failure, and lets the session state return the navbar to Login/Register without a reload.
+This was manually verified in local development on 31 December 2026 (anonymous, authenticated and
+session-loading states at 390px and 1280px; console clean); acceptance criteria remain **Not
+verified** until recorded in `ACCEPTANCE_CRITERIA.md`.
+
+**Route naming note.** The scaffold currently places the pages at `/signup` and `/signin`, and the
+public navbar links `Register` and `Login` to those paths. The route map in `AGENTS.md` §7 and
+`UI_UX_GUIDELINES.md` §10.5 names them `/register` and `/login`; this mismatch is recorded as an
+open consistency item and must be resolved before route guards or acceptance verification depend
+on the final paths.
 
 **How the role is protected in BetterAuth:** `role`, `isActive` and the profile additions are declared
 as **additional fields on the user model** with defaults and `input: false`-style protection so that
@@ -389,7 +409,7 @@ It is **not** a security boundary.
 
 | Route group | Guard |
 |---|---|
-| `(public)/` — Home, `/packages`, `/packages/[id]`, `/about`, `/contact` | None |
+| `(site)/` — Home, `/packages`, `/packages/[id]`, `/about`, `/contact` | None |
 | `(auth)/` — `/login`, `/register` | Signed-in users are redirected to their role dashboard |
 | `dashboard/customer/*` | Session required + `role === "customer"` |
 | `dashboard/manager/*` | Session required + `role === "manager"` |

@@ -286,7 +286,7 @@ client/                              # Next.js App Router + TypeScript
 ├── app/
 │   ├── layout.tsx, not-found.tsx, unauthorized/page.tsx
 │   ├── api/auth/[...all]/route.ts   # BetterAuth handler (client origin)
-│   ├── (public)/                    # home, packages, packages/[id], about, contact
+│   ├── (site)/                    # public layout + home, packages, packages/[id], about, contact
 │   ├── (auth)/                      # login, register
 │   └── dashboard/                   # shared shell/guard + customer | manager | admin
 ├── components/                      # ui/, layout/, home/, packages/, bookings/,

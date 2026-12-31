@@ -535,7 +535,8 @@ panels only), `full` (status badges, category chips, avatars, step dots).
 - **Borders:** 1px Border Sand on cards/dividers; 1px Input Line on form controls; 2px Deep Peacock
   or Marigold for selection/active indicators. No heavy 2px+ borders on cards.
 - **Wordmark:** `CaterPro` set in Fraunces 600 (tracking `-0.02em`) followed by an 8px
-  Marigold dot; Ink on light surfaces, Service White on Deep Peacock. This typographic wordmark with
+  Marigold dot set as a superscript at the top right; Ink on light surfaces, Service White on Deep
+  Peacock. This typographic wordmark with
   its dot is the brand mark until a designed logo asset exists — do not invent a separate mascot or
   seal illustration.
 - **Programme Rule (signature ornament):** a short double rule — a 2px Deep Peacock line above a 4px
@@ -642,8 +643,9 @@ and payment statuses appear as two labelled badges or two labelled fields, never
 ### Navigation
 
 - **Public navbar:** sticky top, Service White ground, 1px Border Sand bottom border, height `72px`
-  desktop / `64px` mobile. Left: typographic wordmark with Marigold dot. Centre/right links
-  (`Home`, `Catering Services`, `About Us`, `Contact`) in Manrope 500 `0.9375rem`, Ink; active link
+  desktop / `64px` mobile. Left: typographic wordmark with Marigold dot. Centre (horizontally
+  centred in the bar): links (`Home`, `Catering Services`, `About Us`, `Contact`) in Manrope 500
+  `0.9375rem`, Ink; active link
   gets Deep Peacock text and a 2px Marigold underline offset 6px. Anonymous: `Login` ghost/secondary
   and `Register` primary buttons. Authenticated: avatar + dropdown with account/role, `Dashboard`,
   `Logout`. Mobile: 44px menu trigger opens a right-side `Sheet` on Programme Paper with 44px rows and

@@ -12,7 +12,7 @@ export function Wordmark({ className }: WordmarkProps) {
       CaterPro
       <span
         aria-hidden="true"
-        className="ml-0.5 inline-block size-2 self-end rounded-full bg-marigold"
+        className="ml-1 inline-block size-2 self-start rounded-full bg-marigold mt-[0.12em]"
       />
     </span>
   );

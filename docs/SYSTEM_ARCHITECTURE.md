@@ -161,7 +161,7 @@ button).
 
 | Group / path | Contents | Guard |
 |---|---|---|
-| `(public)/` | Home, `/packages`, `/packages/[id]`, `/about`, `/contact` | None |
+| `(site)/` | Home, `/packages`, `/packages/[id]`, `/about`, `/contact` | None |
 | `(auth)/` | `/login`, `/register` | Redirects away if already signed in |
 | `dashboard/customer/` | Overview, packages, bookings, booking details, profile (`FR-084`–`FR-100`) | Customer only |
 | `dashboard/manager/` | Overview, packages, bookings, events, payments, profile (`FR-101`–`FR-133`) | Manager only |
@@ -522,7 +522,8 @@ client/
 │   ├── not-found.tsx                   # Custom 404 (FR-043)
 │   ├── unauthorized/page.tsx           # Access-denied page (FR-044)
 │   ├── api/auth/[...all]/route.ts      # BetterAuth handler
-│   ├── (public)/
+│   ├── (site)/
+│   │   ├── layout.tsx                  # Public layout (Navbar + Footer shell)
 │   │   ├── page.tsx                    # Home
 │   │   ├── packages/page.tsx           # All Catering Packages
 │   │   ├── packages/[id]/page.tsx      # Package details

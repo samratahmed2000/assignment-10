@@ -83,8 +83,10 @@ library chosen once the decision (`AGENTS.md` Pending #12) is made.
 
 ### 4.1 Global layout
 
-- A shared root layout provides the public Navbar and Footer for `(public)` routes; auth routes
-  use a centred, distraction-free layout; dashboard routes use the dashboard shell (§11).
+- A shared root layout provides fonts and global providers; the public layout at
+  `app/(site)/layout.tsx` wraps all `(site)` routes and provides the public Navbar
+  (`components/layout/Navbar.tsx`); the public Footer is not built yet; auth routes use a centred,
+  distraction-free layout; dashboard routes use the dashboard shell (§11).
 - Max content width for the public site is the **1200px container** defined in `DESIGN.md`: centred,
   with `16px` horizontal padding below `sm`, `24px` at `sm` and `32px` at `lg`. Full-bleed media and
   Deep Peacock fields may span the viewport, but their content aligns to this container.
@@ -146,7 +148,8 @@ library chosen once the decision (`AGENTS.md` Pending #12) is made.
   and captions; no arbitrary pixel font sizes in components.
 - Navbar wordmark, hero headings and section headings share the same typographic system
   (`NFR-007`): `CaterPro` in Fraunces 600, tracking `-0.02em`, followed by an 8px
-  Marigold dot (Ink on light surfaces, Service White on Deep Peacock).
+  Marigold dot as a superscript at the top right (Ink on light surfaces, Service White on Deep
+  Peacock).
 - Headings are semantic HTML (`h1`…`h6`) in order — not styled `div`s.
 - Avoid all-caps for long text; use `overline` only for short markers (max 3–4 words), with tracking
   as specified in `DESIGN.md`.
@@ -311,6 +314,13 @@ components compose them; they do not fork or re-skin them ad hoc.
 - Navbar reflects auth state from the BetterAuth session; while the session is loading show a
   neutral placeholder rather than flashing Login/Register (`AUTHENTICATION` §10.1).
 - Role dashboards are never linked for a different role's dashboard.
+- **Implementation status (31 December 2026):** the public Navbar is implemented in
+  `components/layout/Navbar.tsx` using shadcn/ui `Button`, `Avatar`, `DropdownMenu`, `Sheet` and
+  `Skeleton` primitives and the `DESIGN.md` tokens. Anonymous auth actions link to `/signin` and
+  `/signup` (the implemented page paths; the route-name mismatch remains open per
+  `AUTHENTICATION.md`). The Footer, `/packages`, `/about` and `/contact` pages and the role
+  dashboards are not built yet, so their navbar links point to planned routes that currently
+  404. The implementation is manually verified only; acceptance criteria remain **Not verified**.
 
 ### 9.2 Public footer (`FR-037`–`FR-041`)
 

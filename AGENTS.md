@@ -199,7 +199,7 @@ client/                              # Next.js App Router + TypeScript
 ├── app/
 │   ├── layout.tsx, not-found.tsx, unauthorized/page.tsx
 │   ├── api/auth/[...all]/route.ts   # BetterAuth handler (client origin)
-│   ├── (public)/                    # home, packages, packages/[id], about, contact
+│   ├── (site)/                    # public layout + home, packages, packages/[id], about, contact
 │   ├── (auth)/                      # login, register
 │   └── dashboard/                   # shared shell/guard + customer | manager | admin
 ├── components/                      # ui/ shadcn, layout/, home/, packages/, bookings/,
@@ -391,7 +391,7 @@ Mandatory. Enforce on the **server**; the frontend only mirrors it for UX.
 
 ## 7. Route Map and Page Rules
 
-Public, no auth (`app/(public)/`, `app/(auth)/`):
+Public, no auth (`app/(site)/`, `app/(auth)/`):
 
 | Route | Page |
 |---|---|
@@ -556,7 +556,7 @@ Detailed design guidance lives in `docs/UI_UX_GUIDELINES.md`; frontend architect
 
 - Next.js **App Router** with TypeScript. **Server Components by default**; add `"use client"` only
   at the smallest interactive boundary (a form, filter bar, chat widget, payment button).
-- Route groups and pages follow §7 and the target structure in §4.2: `app/(public)/`, `app/(auth)/`,
+- Route groups and pages follow §7 and the target structure in §4.2: `app/(site)/`, `app/(auth)/`,
   `app/dashboard/{customer,manager,admin}/`, `app/not-found.tsx`, `app/unauthorized/page.tsx`, and
   `app/api/auth/[...all]/route.ts` for BetterAuth. One shared `dashboard/layout.tsx` renders the
   shell and role guard.
@@ -1345,7 +1345,7 @@ status value, collection, field or env var requires updating the owning doc and 
   `category`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`). Never rename keys per endpoint.
 - **Client files and identifiers:** Next.js reserved files lowercase (`page.tsx`, `layout.tsx`,
   `route.ts`, `not-found.tsx`); route paths lowercase kebab-case where multi-word; route groups
-  `(public)`, `(auth)`; dynamic segments `[id]`; React component files PascalCase `.tsx` (e.g.
+  `(site)`, `(auth)`; dynamic segments `[id]`; React component files PascalCase `.tsx` (e.g.
   `PackageCard.tsx`), components PascalCase, hooks `useSomething` in `hooks/`; `lib/` modules
   lowercase (`api.ts`, `auth.ts`, `auth-client.ts`, `utils.ts`); feature folders lowercase under
   `components/<feature>/`, primitives in `components/ui/`, shared in `components/shared/`.
