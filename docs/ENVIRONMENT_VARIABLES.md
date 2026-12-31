@@ -242,10 +242,13 @@ Rules for these variables:
 - Payment gateway credentials and AI variables are **not** part of the Next.js environment at all
   (§8, §9).
 
-### 4.4 Target `client/.env.example` (names only — planned)
+### 4.4 Client `.env.example` (names only)
 
-This file does not exist yet; it is the planned outline when PH-01/PH-03 create the client scaffold.
-It lists variable names only with **blank values** and no real secrets.
+The current client scaffold (`cater-pro-client/`, layout path subject to **RM-1**) includes
+`.env.example` with these names and blank values. It is the example file for the target
+`client/.env.example` location once RM-1 fixes the repository layout; real values belong in the
+git-ignored `.env`/`.env.local` only. The file lists variable names only and contains no real
+secrets.
 
 ```dotenv
 # ---------------------------------------------------------------------------

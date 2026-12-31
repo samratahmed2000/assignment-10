@@ -441,9 +441,29 @@ remain subtle and consistent (`FR-064`, `NFR-011`) — see §17.
   (`AUTHENTICATION` §5). Error message is non-specific ("Invalid email or password").
 - Register: name, email, password, optional profile fields per the registration decisions
   (`AUTHENTICATION` §4, §14), Google sign-up button, link to Login.
+- Sign-in and sign-up share one layout (`AuthPageShell`: poster panel plus the auth card with
+  Programme Rule and wordmark) and one set of reusable form primitives (`AuthForm` shell,
+  `AuthTextField`, `PasswordField`, `AuthSubmitButton`, `GoogleAuthButton`, `AuthSkeleton`,
+  `AuthStatusPanel`, `SignedInActions` in `components/auth/`). Login uses email + password with a
+  non-specific "Invalid email or password" error (`AUTHENTICATION` §5); no password-reset flow is
+  built. Register adds name, password confirmation, optional profile fields and the Customer-role
+  notice.
+- Both scaffold routes (`/signin` and `/signup`; `/login` and `/register` in the route map) use the
+  poster panel that translates the brand cover artwork into live UI (bold uppercase statement,
+  cream pill call-to-action to the form, squiggle/sparkle marks, curved Deep Peacock field with
+  line-art cloche and round seal) instead of embedding the cover bitmap. On mobile the poster
+  condenses into a compact masthead above the card. The form exposes optional phone and address
+  fields (`user.phone`, `user.address`) on sign-up and shows a durable success/status panel after
+  registration or sign-in until role dashboards exist. Google and email actions share the same
+  feedback surfaces: inline alert + field messages + toast. When Google credentials are not
+  configured, the Google action reports that Google sign-up/sign-in is unavailable and points to
+  email/password; it never fakes a redirect or account creation.
 - Both pages show loading during authentication (`NFR-029`) and redirect already-signed-in users to
-  their role dashboard.
-- Password visibility toggle is keyboard accessible; caps-lock hint optional.
+  their role dashboard. Until the dashboards exist, a successful action or an already-signed-in
+  visitor sees a clear signed-in state with a link home and sign-out action rather than a dead-end
+  redirect.
+- Password visibility toggle (in the shared `PasswordField`) is keyboard accessible; caps-lock hint
+  optional.
 
 ### 10.6 Other public pages
 

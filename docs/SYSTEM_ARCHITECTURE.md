@@ -659,6 +659,18 @@ Each decision is marked **Mandated** (driven by the assignment or `AGENTS.md`) o
 | AD-15 | Zod schemas on both sides; server schema is authoritative | Mandated validation on both sides (`NFR-034`) | Immediate client feedback plus a non-bypassable server check | Schemas are maintained in two languages (TypeScript client, JavaScript server) |
 | AD-16 | One global error handler and typed `ApiError` on the client | Decision (`AGENTS.md` §8, §11) | Every failure gets a consistent status, message and envelope; no stack traces leak | Controllers must route every failure through the handler |
 
+### Client form dependencies (recorded dependency decision)
+
+The approved stack requires **React Hook Form + Zod** for client forms (`AGENTS.md` §3, §10;
+`UI_UX_GUIDELINES.md` §1, §12) and BetterAuth uses Zod-compatible Standard Schema validation. The
+client therefore adds these direct runtime dependencies: `react-hook-form`, `@hookform/resolvers`
+and `zod` (already present transitively; declared directly because application code imports it).
+They serve `FR-013`–`FR-018`, `NFR-034` and `AC-AUTH-01`/`AC-AUTH-02`/`AC-VAL-01` by providing
+accessible inline validation, error mapping and focus management on the registration form and all
+later forms. The approved stack names them, so no alternative form/validation library was selected;
+no state library or extra schema translator is added. Maintenance accepts the usual lockfile and
+security-update obligation for these packages; no secrets or client bundle exposure are introduced.
+
 ### Deliberately not used
 
 Microservices, an API gateway, message brokers or event buses, dependency-injection containers,

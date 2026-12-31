@@ -619,7 +619,15 @@ Shared shape: Service White ground, 1px Border Sand, `rounded.xl` (16px), paddin
   fixed-height chart frame, legend, and a "View data table" disclosure for accessibility. Empty and
   loading states are part of the card.
 - **Auth card:** Service White, `rounded.xl`, `--shadow-card`, max-width 440px, 24px mobile / 32px
-  desktop padding, Programme Rule and wordmark at the top.
+  desktop padding, Programme Rule and wordmark at the top; sign-in and sign-up share this shell
+  (`AuthPageShell`). On both auth pages, the desktop poster panel translates the cover artwork's
+  editorial composition into live UI rather than embedding the cover bitmap: an eyebrow and
+  marigold squiggle, a bold uppercase Manrope display statement, a supporting sentence, a cream
+  pill call-to-action that jumps to the form, doodle sparkles, a curved Deep Peacock field with a
+  line-art cloche mark, and a round cloche seal beside "Pay after completion" copy in the
+  supporting sentence. Below `lg` the same poster condenses into a compact masthead above the
+  card. The auth submit and account-action buttons use the pill shape and uppercase label weight
+  from the cover call-to-action, and both forms share the reusable `AuthForm` primitives.
 
 ### Status Badge
 

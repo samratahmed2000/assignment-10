@@ -154,6 +154,43 @@ client origin. The JWT plugin must be enabled so the client can obtain API token
 | profile image | optional; URL field when provided | `FR-013`, `FR-100` |
 | `role`, `isActive`, `business` | **not accepted from the visitor**; role defaults to `customer` | `FR-002`, `FR-004` |
 
+**Current auth implementation note.** Sign-in and sign-up share the reusable auth composition:
+`AuthPageShell` (poster panel plus the Service White card with Programme Rule and wordmark),
+`AuthPoster`, and the shared client form primitives in `components/auth/AuthForm.tsx` (form shell
+with heading/alert/Retry, labelled text and password fields with accessible visibility toggle,
+cream pill submit button, Google action, session skeleton, status panel and signed-in actions).
+The `/signup` page exposes name, email, password with confirmation, and optional profile contact
+fields `phone` and `address` (existing `user` schema fields); its Zod schema is `signUpSchema`.
+The `/signin` page exposes email and password only, validated by `signInSchema` (valid email and
+non-empty password) and the BetterAuth credential flow; every failed credential or validation
+response other than origin, rate-limit and server-availability cases is shown with the same
+non-specific "Invalid email or password" message so the page never reveals whether an email
+exists. No password-reset flow is built (not designed in the approved documents). A profile image
+URL remains a profile-page field; Google sign-in/up supplies the Google avatar automatically. The
+password field on sign-up is validated on both sides: 8–128 characters with at least one lowercase
+letter, one uppercase letter and one digit, using BetterAuth's configured minimum/maximum plus a
+server-side sign-up hook and the matching client Zod schema; the optional `phone` and `address`
+values are trimmed and bounded by server-side validators as well. The Google provider is
+registered only when both `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are configured; when they
+are absent the Google action stays visible and reports that Google sign-up/sign-in is currently
+unavailable while email/password remains usable. Auth initialization fails fast, naming only the
+missing variable, when `MONGODB_URI`, `BETTER_AUTH_URL` or `BETTER_AUTH_SECRET` is absent; the
+browser client posts to the same-origin BetterAuth handler and holds no secret. The exact
+password/complexity rule and the optional profile-field set remain recorded under **SG-3** and the
+open item in §14; changing them requires updating `lib/validators/auth.ts`, `lib/auth.ts` and this
+document together. Until the role dashboards exist, a successful registration or sign-in shows a
+durable status panel with a link home and sign-out action instead of navigating to a non-existent
+dashboard; because BetterAuth's client redirects whenever `callbackURL` is present, the email
+sign-in call omits it so the visitor stays on the page to see that panel, while Google OAuth returns
+to `/signin` or `/signup` for the same reason. Restore role-dashboard callbacks when the dashboards
+exist. An already-signed-in visitor on either page sees the same clear signed-in state after the
+session skeleton resolves.
+
+**Route naming note.** The scaffold currently places the pages at `/signup` and `/signin`. The
+route map in `AGENTS.md` §7 and `UI_UX_GUIDELINES.md` §10.5 names them `/register` and `/login`;
+this mismatch is recorded as an open consistency item and must be resolved before navigation,
+route guards or acceptance verification depend on the final paths.
+
 **How the role is protected in BetterAuth:** `role`, `isActive` and the profile additions are declared
 as **additional fields on the user model** with defaults and `input: false`-style protection so that
 sign-up requests cannot set them. Exact option names are verified against the installed BetterAuth
