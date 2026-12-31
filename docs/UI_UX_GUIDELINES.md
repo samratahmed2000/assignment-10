@@ -115,10 +115,13 @@ library chosen once the decision (`AGENTS.md` Pending #12) is made.
 
 ## 5. Typography Guidelines
 
-> **Approved type system (`docs/DESIGN.md`):** **Bricolage Grotesque** for display, headings,
-> prices and stat values; **Schibsted Grotesk** for body, UI, labels, tables and controls. Exact
+> **Approved type system (`docs/DESIGN.md`):** **Fraunces** for display, headings,
+> prices and stat values; **Manrope** for body, UI, labels, tables and controls. Exact
 > size/weight/line-height/tracking tokens are in `docs/DESIGN.md` Typography; do not add a third
 > family or arbitrary sizes.
+>
+> **Typography revision (2026-12-31):** typography families changed to **Fraunces** + **Manrope**
+> per project-owner direction; recorded in `docs/DESIGN.md` Typography. All other tokens unchanged.
 
 ### 5.1 Roles
 
@@ -132,17 +135,17 @@ library chosen once the decision (`AGENTS.md` Pending #12) is made.
 | Label | Form labels, filter labels, table headers | Medium weight, distinct from body |
 | Caption / meta | Helper text, timestamps, "per person" qualifiers | Muted colour token |
 | Numeric / price | Prices, totals, guest counts, stat values | `tabular-nums` so figures align in tables and cards |
-| Code / identifier | Transaction IDs, ObjectIds shown in UI | Schibsted Grotesk with `tabular-nums` and slight tracking inside a Woven Sand inline chip — no third monospace family (`DESIGN.md`) |
+| Code / identifier | Transaction IDs, ObjectIds shown in UI | Manrope with `tabular-nums` and slight tracking inside a Woven Sand inline chip — no third monospace family (`DESIGN.md`) |
 
 ### 5.2 Rules
 
-- Use the two approved families — **Bricolage Grotesque** (display, headings, prices, stats) and
-  **Schibsted Grotesk** (body, UI, labels, tables, controls) — loaded via `next/font/google` with
+- Use the two approved families — **Fraunces** (display, headings, prices, stats) and
+  **Manrope** (body, UI, labels, tables, controls) — loaded via `next/font/google` with
   `display: "swap"` and CSS variables (no external render-blocking requests).
 - Use the shared type scale in `docs/DESIGN.md` Typography for H1–H3, titles, body, labels, table text
   and captions; no arbitrary pixel font sizes in components.
 - Navbar wordmark, hero headings and section headings share the same typographic system
-  (`NFR-007`): `CaterPro` in Bricolage Grotesque 600, tracking `-0.02em`, followed by an 8px
+  (`NFR-007`): `CaterPro` in Fraunces 600, tracking `-0.02em`, followed by an 8px
   Marigold dot (Ink on light surfaces, Service White on Deep Peacock).
 - Headings are semantic HTML (`h1`…`h6`) in order — not styled `div`s.
 - Avoid all-caps for long text; use `overline` only for short markers (max 3–4 words), with tracking
@@ -577,7 +580,7 @@ Forms use **React Hook Form + Zod** on the client with server-side Zod mirroring
   `AlertDialog` confirmation.
 - **Data formatting:** prices/amounts right-aligned and `tabular-nums`; dates in one readable
   format (`18 Apr 2026`; with time `18 Apr 2026, 12:00 PM` — `docs/DESIGN.md` Formatting & Data
-  Display); transaction IDs in Schibsted Grotesk with `tabular-nums` inside a Woven Sand chip (no
+  Display); transaction IDs in Manrope with `tabular-nums` inside a Woven Sand chip (no
   third monospace family); long text truncated with tooltip or expandable detail.
 - **Detail access:** clicking a row/its View action navigates to the detail page (customer and
   manager booking details, admin booking/transaction/manager/customer details) — admin oversight
@@ -785,9 +788,10 @@ feedback or state (`FR-062`, `NFR-011`, `NFR-013`).
 **D1 is resolved.** The visual direction **"The Service Programme"** and the final design tokens
 (colour palette, typography families/scale, spacing, radius, shadows, motion durations/easing,
 container widths, currency/date format) are recorded in [`docs/DESIGN.md`](DESIGN.md). Resolution
-recorded 2026-12-17; owning document: `docs/DESIGN.md`. Implementation follows those tokens through
-the single shared token layer. The remaining rows below are unresolved; implementation must not
-silently fill the gap.
+recorded 2026-12-17; owning document: `docs/DESIGN.md`. Typography families were revised
+2026-12-31 to **Fraunces** + **Manrope** (see `docs/DESIGN.md`); all other tokens are unchanged.
+Implementation follows those tokens through the single shared token layer. The remaining rows below
+are unresolved; implementation must not silently fill the gap.
 
 | Ref | Decision | Current handling | Source |
 |---|---|---|---|

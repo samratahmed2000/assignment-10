@@ -40,99 +40,99 @@ colors:
   chart-5: "#6D4C7D"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "3.5rem"
     fontWeight: 600
     lineHeight: 1.04
     letterSpacing: "-0.03em"
   display-mobile:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "2.5rem"
     fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "2.25rem"
     fontWeight: 600
     lineHeight: 1.14
     letterSpacing: "-0.025em"
   headline-mobile:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "1.875rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   section:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   section-mobile:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "1.5rem"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.015em"
   title:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.012em"
   price:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.01em"
     fontFeature: "tnum"
   stat:
-    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "2rem"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.02em"
     fontFeature: "tnum"
   body:
-    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   body-sm:
-    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   label:
-    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "0em"
   overline:
-    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "0.08em"
   caption:
-    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.45
     letterSpacing: "0em"
   table:
-    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.45
     letterSpacing: "0em"
   button:
-    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1.2
@@ -231,23 +231,23 @@ front, quiet operational precision underneath.
 The world is built from the printed **order of ceremonies** and the **service run sheet**: numbered
 programme entries, double rules, clear state labels, a timeline that advances only when the work
 advances. On public pages this becomes an editorial, photography-led invitation — deep peacock brand
-fields, marigold signals, confident grotesque display type and real food/event imagery. Inside the
+fields, marigold signals, confident editorial display type and real food/event imagery. Inside the
 dashboards the same system settles into a calm light workspace: programme paper, service-white cards,
 woven-sand chrome, tabular numbers and consistent status badges. Pay-after-completion is not a
 marketing badge bolted on at the end; it is the programme's final movement, visible in the booking
 timeline.
 
-This is deliberately **not** the category default: no warm-beige ground with a high-contrast serif
-and terracotta accent, no dark neon SaaS dashboard, no glassmorphism, no grid of identical floating
-cards, no stock handshake photography. Warmth comes from real imagery, paper tone, marigold signal
-and expressive headings; trust comes from strong contrast, crisp rules, plain labels and data surfaces
-that behave like a well-run service.
+This is deliberately **not** the category default: no generic warm-beige-and-terracotta restaurant
+template, no dark neon SaaS dashboard, no glassmorphism, no grid of identical floating cards, no
+stock handshake photography. Warmth comes from real imagery, paper tone, marigold signal, the warm
+serif display voice and expressive headings; trust comes from strong contrast, crisp rules, plain
+labels and data surfaces that behave like a well-run service.
 
 **Key Characteristics:**
 
 - Photography-led public surfaces with deep peacock fields, programme paper and a marigold signal.
-- Two type voices: **Bricolage Grotesque** for display, headings, prices and stats; **Schibsted
-  Grotesk** for body, UI, labels, tables and controls.
+- Two type voices: **Fraunces** for display, headings, prices and stats; **Manrope** for body, UI,
+  labels, tables and controls.
 - Restrained, light dashboards: tonal layering, 1px sand borders, low soft shadows, no decoration that
   competes with numbers or status.
 - The **Programme Rule**, the marigold wordmark dot and the booking **Programme Timeline** are the
@@ -366,42 +366,50 @@ Saturated fields are for brand moments, buttons and badges — not dashboard bac
 
 ## Typography
 
-**Display / Headings — Bricolage Grotesque.** A contemporary, slightly idiosyncratic display
-grotesque with enough character to make a menu heading feel authored, yet clean enough for prices
-and dashboard numbers. Used for display, H1–H3, package prices and stat values only. Fallback:
-`Segoe UI, system-ui, sans-serif`.
+> **Typography revision (2026-12-31):** Per project-owner direction to use a more
+> customer-attracting pairing for the event-management platform, the approved families are now
+> **Fraunces** (display/headings) and **Manrope** (body/UI), replacing Bricolage Grotesque and
+> Schibsted Grotesk. Colour, spacing, radius, shadow, motion and component tokens are unchanged.
+> Updated in this change set: `docs/DESIGN.md`, `docs/UI_UX_GUIDELINES.md`, `.impeccable/design.json`,
+> `cater-pro-client/src/app/layout.tsx`, `cater-pro-client/src/app/globals.css`.
 
-**Body / UI — Schibsted Grotesk.** A calm, highly legible workhorse for paragraphs, forms, tables,
-navigation, badges and buttons. Used for everything that is read at length or operated. Fallback:
-`Segoe UI, system-ui, sans-serif`.
+**Display / Headings — Fraunces.** A warm, expressive soft serif with enough editorial character to
+make a menu heading feel like an invitation, yet with optical-size control that keeps prices and
+dashboard numbers clear. Used for display, H1–H3, package prices and stat values only. Fallback:
+`Georgia, "Times New Roman", serif`.
+
+**Body / UI — Manrope.** A clean, modern, highly legible sans-serif workhorse for paragraphs, forms,
+tables, navigation, badges and buttons. Used for everything that is read at length or operated.
+Fallback: `Segoe UI, system-ui, sans-serif`.
 
 Load both through `next/font/google` with `display: "swap"` and CSS variables (no render-blocking
-external stylesheets). Do not add a third family for IDs or code: use Schibsted Grotesk with
-`font-variant-numeric: tabular-nums` and a restrained tracking value.
+external stylesheets). Load Fraunces as a variable font with its optical-size (`opsz`) axis; do not
+add a third family for IDs or code: use Manrope with `font-variant-numeric: tabular-nums` and a
+restrained tracking value.
 
 ### Hierarchy
 
 | Token | Family | Weight | Size / line-height | Tracking | Use |
 |---|---|---|---|---|---|
-| `display` | Bricolage Grotesque | 600 | 3.5rem / 1.04 | -0.03em | Home hero H1 at `lg` and above |
-| `display-mobile` | Bricolage Grotesque | 600 | 2.5rem / 1.08 | -0.025em | Home hero H1 below `lg` (at 360 px, step to 2.25rem if the line exceeds 3 lines) |
-| `headline` | Bricolage Grotesque | 600 | 2.25rem / 1.14 | -0.025em | Page H1 on public inner pages and dashboard pages at `md`+ |
-| `headline-mobile` | Bricolage Grotesque | 600 | 1.875rem / 1.2 | -0.02em | Page H1 below `md` |
-| `section` | Bricolage Grotesque | 600 | 1.75rem / 1.2 | -0.02em | Section H2 at `md`+ |
-| `section-mobile` | Bricolage Grotesque | 600 | 1.5rem / 1.25 | -0.015em | Section H2 below `md` |
-| `title` | Bricolage Grotesque | 600 | 1.25rem / 1.3 | -0.012em | Card titles, dialog titles, H3 |
-| `price` | Bricolage Grotesque | 600 | 1.375rem / 1.2 | -0.01em | Package price per person, booking amount summary; `tnum` |
-| `stat` | Bricolage Grotesque | 600 | 2rem / 1.1 | -0.02em | Dashboard stat values; `tnum` |
-| `body` | Schibsted Grotesk | 400 | 1rem / 1.6 | 0 | Paragraphs, descriptions, long-form content |
-| `body-sm` | Schibsted Grotesk | 400 | 0.875rem / 1.5 | 0 | Table cells, form inputs, secondary descriptions |
-| `label` | Schibsted Grotesk | 600 | 0.875rem / 1.4 | 0 | Form labels, badge text, compact control labels |
-| `overline` | Schibsted Grotesk | 700 | 0.75rem / 1.3 | 0.08em | Short section kickers, programme step numbers, category labels (uppercase; max 3–4 words) |
-| `caption` | Schibsted Grotesk | 400 | 0.8125rem / 1.45 | 0 | Helper text, metadata, timestamps, "/person" qualifiers |
-| `table` | Schibsted Grotesk | 400 | 0.875rem / 1.45 | 0 | Table body; numeric cells add `tnum` |
-| `button` | Schibsted Grotesk | 600 | 0.9375rem / 1.2 | 0.01em | All button labels, nav auth buttons, CTA labels |
+| `display` | Fraunces | 600 | 3.5rem / 1.04 | -0.03em | Home hero H1 at `lg` and above |
+| `display-mobile` | Fraunces | 600 | 2.5rem / 1.08 | -0.025em | Home hero H1 below `lg` (at 360 px, step to 2.25rem if the line exceeds 3 lines) |
+| `headline` | Fraunces | 600 | 2.25rem / 1.14 | -0.025em | Page H1 on public inner pages and dashboard pages at `md`+ |
+| `headline-mobile` | Fraunces | 600 | 1.875rem / 1.2 | -0.02em | Page H1 below `md` |
+| `section` | Fraunces | 600 | 1.75rem / 1.2 | -0.02em | Section H2 at `md`+ |
+| `section-mobile` | Fraunces | 600 | 1.5rem / 1.25 | -0.015em | Section H2 below `md` |
+| `title` | Fraunces | 600 | 1.25rem / 1.3 | -0.012em | Card titles, dialog titles, H3 |
+| `price` | Fraunces | 600 | 1.375rem / 1.2 | -0.01em | Package price per person, booking amount summary; `tnum` |
+| `stat` | Fraunces | 600 | 2rem / 1.1 | -0.02em | Dashboard stat values; `tnum` |
+| `body` | Manrope | 400 | 1rem / 1.6 | 0 | Paragraphs, descriptions, long-form content |
+| `body-sm` | Manrope | 400 | 0.875rem / 1.5 | 0 | Table cells, form inputs, secondary descriptions |
+| `label` | Manrope | 600 | 0.875rem / 1.4 | 0 | Form labels, badge text, compact control labels |
+| `overline` | Manrope | 700 | 0.75rem / 1.3 | 0.08em | Short section kickers, programme step numbers, category labels (uppercase; max 3–4 words) |
+| `caption` | Manrope | 400 | 0.8125rem / 1.45 | 0 | Helper text, metadata, timestamps, "/person" qualifiers |
+| `table` | Manrope | 400 | 0.875rem / 1.45 | 0 | Table body; numeric cells add `tnum` |
+| `button` | Manrope | 600 | 0.9375rem / 1.2 | 0.01em | All button labels, nav auth buttons, CTA labels |
 
-**Rules:** one H1 per page using the semantic heading elements in order; Bricolage never sets body
-copy, form labels or table cells; Schibsted never sets hero display; line length for prose is
+**Rules:** one H1 per page using the semantic heading elements in order; Fraunces never sets body
+copy, form labels or table cells; Manrope never sets hero display; line length for prose is
 65–72 characters; long names clamp or wrap rather than overflow; all-caps is limited to short
 `overline` labels, never paragraphs or long headings.
 
@@ -426,8 +434,8 @@ copy, form labels or table cells; Schibsted never sets hero display; line length
 
 ### Named Rules
 
-**The Two Voices Rule.** Bricolage Grotesque is for display, headings, prices and stat values;
-Schibsted Grotesk is for every paragraph, control, label, table cell and badge. No exceptions and no
+**The Two Voices Rule.** Fraunces is for display, headings, prices and stat values;
+Manrope is for every paragraph, control, label, table cell and badge. No exceptions and no
 third family.
 
 **The Tabular Numbers Rule.** Every price, total, guest count, percentage, stat value, date-time and
@@ -526,7 +534,7 @@ panels only), `full` (status badges, category chips, avatars, step dots).
 
 - **Borders:** 1px Border Sand on cards/dividers; 1px Input Line on form controls; 2px Deep Peacock
   or Marigold for selection/active indicators. No heavy 2px+ borders on cards.
-- **Wordmark:** `CaterPro` set in Bricolage Grotesque 600 (tracking `-0.02em`) followed by an 8px
+- **Wordmark:** `CaterPro` set in Fraunces 600 (tracking `-0.02em`) followed by an 8px
   Marigold dot; Ink on light surfaces, Service White on Deep Peacock. This typographic wordmark with
   its dot is the brand mark until a designed logo asset exists — do not invent a separate mascot or
   seal illustration.
@@ -627,13 +635,13 @@ and payment statuses appear as two labelled badges or two labelled fields, never
 
 - **Public navbar:** sticky top, Service White ground, 1px Border Sand bottom border, height `72px`
   desktop / `64px` mobile. Left: typographic wordmark with Marigold dot. Centre/right links
-  (`Home`, `Catering Services`, `About Us`, `Contact`) in Schibsted 500 `0.9375rem`, Ink; active link
+  (`Home`, `Catering Services`, `About Us`, `Contact`) in Manrope 500 `0.9375rem`, Ink; active link
   gets Deep Peacock text and a 2px Marigold underline offset 6px. Anonymous: `Login` ghost/secondary
   and `Register` primary buttons. Authenticated: avatar + dropdown with account/role, `Dashboard`,
   `Logout`. Mobile: 44px menu trigger opens a right-side `Sheet` on Programme Paper with 44px rows and
   the same auth actions. Session loading shows a neutral Woven Sand avatar/button skeleton, never a
   flash of Login/Register.
-- **Public footer:** Deep Peacock field, Service White text, headings in Bricolage `title`, links in
+- **Public footer:** Deep Peacock field, Service White text, headings in Fraunces `title`, links in
   `body-sm`; 4 columns at `lg`, stacked on mobile; wordmark with Marigold dot; quick links, contact,
   new **X** logo (not the Twitter bird), copyright and a UI-only newsletter form (no network request).
 - **Dashboard shell:** sidebar `264px` on Woven Sand with 1px Border Sand right border; role name
@@ -745,7 +753,7 @@ fallback, never a fake upload widget.
   utilities) for colour, type, spacing, radius, shadow, motion and focus.
 - **Do** lead public pages with real food/event imagery and Deep Peacock/Marigold programme fields,
   keeping all body copy on Programme Paper or Service White.
-- **Do** use Bricolage Grotesque for display, headings, prices and stats, and Schibsted Grotesk for
+- **Do** use Fraunces for display, headings, prices and stats, and Manrope for
   everything else; keep `tabular-nums` on all money, counts, dates and identifiers.
 - **Do** format currency as `BDT 85,000`, date as `18 Apr 2026`, and date-time as
   `18 Apr 2026, 12:00 PM`; label booking amounts as the system-calculated total.
@@ -764,14 +772,14 @@ fallback, never a fake upload widget.
 
 ### Don't:
 
-- **Don't** use a generic cream/off-white + high-contrast serif (Playfair, Cormorant, Fraunces, Lora,
-  DM Serif, etc.) + terracotta restaurant template, or any previous module/session project style.
+- **Don't** use the generic cream/off-white + terracotta restaurant template with an off-system
+  serif, or any previous module/session project style.
 - **Don't** use dark neon SaaS dashboards, glassmorphism, blur panels, glow effects, decorative
   gradients, parallax excess, particles, bouncing buttons or 3D charts (`NFR-011`).
 - **Don't** use raw hex values, `rgb()`, or off-system Tailwind palette classes (`bg-red-500`,
   `text-emerald-700`) in components; no arbitrary radii, shadows, fonts or spacing values.
-- **Don't** set body copy, table cells or form labels in Bricolage Grotesque, or set headings/hero in
-  Schibsted Grotesk; don't use a third font family for IDs.
+- **Don't** set body copy, table cells or form labels in Fraunces, or set headings/hero in
+  Manrope; don't use a third font family for IDs.
 - **Don't** use marigold as body text on light surfaces or white text on marigold fills; never use
   colour alone for status, errors, charts or required fields.
 - **Don't** repeat the Programme Rule on every card, add cut-corner/ticket-notch gimmicks, or turn the

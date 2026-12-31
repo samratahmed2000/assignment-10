@@ -860,9 +860,11 @@ are not yet promoted into the #1–#15 table; do not renumber them or merge diff
 
 **Resolved since the previous revision:** `UI_UX_GUIDELINES.md` **D1** (visual direction and final
 design tokens) — resolved **2026-12-17**; answer recorded in `docs/DESIGN.md` ("The Service
-Programme"); owning and referencing documents updated in the same change set. This is a design
-documentation decision only: no application code, theme configuration or test exists, and every
-acceptance criterion remains **Not verified**.
+Programme"); owning and referencing documents updated in the same change set. Typography families
+were revised **2026-12-31** to **Fraunces** (display/headings) + **Manrope** (body/UI) per
+project-owner direction, recorded in `docs/DESIGN.md` Typography (colour, spacing, radius, shadow,
+motion and component tokens unchanged). This is a design documentation decision only: no acceptance
+criterion is claimed passed, and every criterion remains **Not verified**.
 
 **ID collision warning:** the D-series is used with **different meanings** in
 `UI_UX_GUIDELINES.md` §20 (e.g. D1 = design tokens/`docs/DESIGN.md`, D3 = booking/quotation details
