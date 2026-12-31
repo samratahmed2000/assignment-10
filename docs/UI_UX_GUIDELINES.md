@@ -85,8 +85,8 @@ library chosen once the decision (`AGENTS.md` Pending #12) is made.
 
 - A shared root layout provides fonts and global providers; the public layout at
   `app/(site)/layout.tsx` wraps all `(site)` routes and provides the public Navbar
-  (`components/layout/Navbar.tsx`); the public Footer is not built yet; auth routes use a centred,
-  distraction-free layout; dashboard routes use the dashboard shell (§11).
+  (`components/layout/Navbar.tsx`) and Footer (`components/layout/Footer.tsx`); auth routes use a
+  centred, distraction-free layout; dashboard routes use the dashboard shell (§11).
 - Max content width for the public site is the **1200px container** defined in `DESIGN.md`: centred,
   with `16px` horizontal padding below `sm`, `24px` at `sm` and `32px` at `lg`. Full-bleed media and
   Deep Peacock fields may span the viewport, but their content aligns to this container.
@@ -318,7 +318,7 @@ components compose them; they do not fork or re-skin them ad hoc.
   `components/layout/Navbar.tsx` using shadcn/ui `Button`, `Avatar`, `DropdownMenu`, `Sheet` and
   `Skeleton` primitives and the `DESIGN.md` tokens. Anonymous auth actions link to `/signin` and
   `/signup` (the implemented page paths; the route-name mismatch remains open per
-  `AUTHENTICATION.md`). The Footer, `/packages`, `/about` and `/contact` pages and the role
+  `AUTHENTICATION.md`). The `/packages`, `/about` and `/contact` pages and the role
   dashboards are not built yet, so their navbar links point to planned routes that currently
   404. The implementation is manually verified only; acceptance criteria remain **Not verified**.
 
@@ -330,6 +330,21 @@ components compose them; they do not fork or re-skin them ad hoc.
 - Newsletter form is **UI only** (`FR-041`): submitting shows an inline acknowledgement and makes no
   backend request; do not wire it to an API
 - Copyright line
+
+**Implementation status (31 December 2026):** the public Footer is implemented in
+`components/layout/Footer.tsx` and rendered by `app/(site)/layout.tsx`. It uses the `DESIGN.md`
+tokens: Deep Peacock field, Service White text, Fraunces `title` column headings, 4 columns at `lg`
+(brand/description/social, Quick Links, Contact, Newsletter), 2 columns at `sm` and stacked on
+mobile, with the logo tile and `Wordmark`, quick links, contact details, social links (new **X**
+mark, not the Twitter bird), copyright and a UI-only newsletter form. The newsletter form
+(`components/layout/NewsletterForm.tsx`, Zod schema `lib/validators/newsletter.ts`) validates locally,
+shows an inline `aria-describedby` error and a `role="status"` acknowledgement, clears the field, and
+makes no network request. Contact details (`hello@caterpro.example`, phone, location) and social
+links are placeholder brand values pending owner-confirmed handles. The copyright year is rendered
+through the cached `CopyrightYear` component (`use cache`, `cacheLife("days")`) under Cache
+Components. Footer page links target planned `/packages`, `/about` and `/contact` routes that
+currently 404. Manual browser verification only; `AC-PUB-02`, `AC-PUB-03`, `AC-UI-06`, `AC-RST-11`
+and all acceptance criteria remain **Not verified**.
 
 ### 9.3 Dashboard navigation
 
