@@ -1,0 +1,25 @@
+{
+  "name": "cater-pro-server",
+  "version": "1.0.0",
+  "description": "CaterPro is an online catering service management platform that connects customers planning events with catering businesses and a platform administrator",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Ahmed",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=22.24.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^8.0.0",
+    "mongoose": "^9.14.2"
+  }
+}
